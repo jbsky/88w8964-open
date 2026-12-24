@@ -1,0 +1,37 @@
+# Build the open 88W8964 firmware on every push and pull request, bit for bit.
+#
+# Same toolchain as the reference build (Debian trixie gcc-arm-none-eabi 14.2.rel1-1,
+# binutils 2.44), pinned: a toolchain change fails at apt-get, not as an unexplained md5
+# mismatch.  The job fails when the image differs from release.md5; the image is kept as
+# the artifact 88W8964-firmware.  The Makefile downloads the vendor's firmware (sha256
+# checked) for the microcode of the radio.
+
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie-slim
+    steps:
+      - name: toolchain
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends ca-certificates curl git make python3 \
+            gcc-arm-none-eabi=15:14.2.rel1-1 binutils-arm-none-eabi=2.44-3+23+b1
+          arm-none-eabi-gcc --version | sed -n 1p
+
+      - uses: actions/checkout@v4
+
+      - name: image, md5 against release.md5
+        run: make check
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 88W8964-firmware
+          path: 88W8964.bin

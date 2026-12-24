@@ -1,0 +1,10 @@
+/* fw_version.h - the release number this firmware gives in GET_HW_SPEC (0x0003), one byte each: major.minor.sub.patch.
+ * The stock answers 9.3.2.12 (0x0903020C).  9.3.240.N is the open firmware: a driver masks the patch level N (12 bits, as for the 88W8864, 7.2.240.N)
+ * and asks for the N that brought what it needs.  It is the one difference from the stock that no option governs.
+ *   N = 1: an encrypted mesh peer (0x1111 wds = 7) has its own group keys;
+ *   N = 2: the host gives whole beacons (0x11A0, os/bcn_host.c);
+ *   N = 3: a frame lost for good holds up the ones after it once, 100 ms (os/rx_reorder.c); nothing for a driver to ask for;
+ *   N = 4: the host learns the fate of its frames (os/host_txs.h) soon and by an interrupt, and its null frames go out;
+ *   N = 5: a unit for a fast VHT client is cut so that the next one is ready behind it (os/block_limits.c); nothing for a driver to ask for;
+ *   N = 6: the data of a station still come after its pairwise key was renewed (os/sta_hash.c); nothing for a driver to ask for. */
+#define OS_FW_VERSION 0x0903F006

@@ -1,0 +1,3583 @@
+{
+"release": {
+"redirect": [
+{
+"stock": "0x25b0",
+"sym": "os_copy6",
+"src": "os/mac.c"
+},
+{
+"stock": "0x72c",
+"sym": "os_irq_bit",
+"src": "os/irq.c"
+},
+{
+"stock": "0x105bc",
+"sym": "os_band_slot_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0x4bf0",
+"sym": "os_chan_place",
+"src": "os/fields.c"
+},
+{
+"stock": "0x30cc",
+"sym": "os_key_lookup",
+"src": "os/fields.c"
+},
+{
+"stock": "0x7bf0",
+"sym": "os_bank_read",
+"src": "os/fields.c"
+},
+{
+"stock": "0x7c14",
+"sym": "os_bank_write",
+"src": "os/util.c"
+},
+{
+"stock": "0x7c30",
+"sym": "os_bank_load",
+"src": "os/util.c"
+},
+{
+"stock": "0x7c64",
+"sym": "os_bank_or",
+"src": "os/fields.c"
+},
+{
+"stock": "0x7c9c",
+"sym": "os_bank_bic",
+"src": "os/fields.c"
+},
+{
+"stock": "0x620c",
+"sym": "os_ind_read",
+"src": "os/fields.c"
+},
+{
+"stock": "0x6288",
+"sym": "os_ind_write",
+"src": "os/fields.c"
+},
+{
+"stock": "0x68f8",
+"sym": "os_pair_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x89e0",
+"sym": "os_blk_clear",
+"src": "os/fields.c"
+},
+{
+"stock": "0xc4ec",
+"sym": "os_regs_patch",
+"src": "os/fields.c"
+},
+{
+"stock": "0x2664",
+"sym": "os_memcmp_i8",
+"src": "os/fields.c"
+},
+{
+"stock": "0x275c",
+"sym": "os_latch_read",
+"src": "os/util.c"
+},
+{
+"stock": "0x2784",
+"sym": "os_tick_wait",
+"src": "os/util.c"
+},
+{
+"stock": "0x2d44",
+"sym": "os_mask_or",
+"src": "os/util.c"
+},
+{
+"stock": "0x2db0",
+"sym": "os_tick_init",
+"src": "os/fields.c"
+},
+{
+"stock": "0x1c14",
+"sym": "os_log_push",
+"src": "os/fields.c"
+},
+{
+"stock": "0x13b8",
+"sym": "os_host_irq_radar",
+"src": "os/util.c"
+},
+{
+"stock": "0x13e0",
+"sym": "os_host_irq_channel",
+"src": "os/util.c"
+},
+{
+"stock": "0x1408",
+"sym": "os_host_irq_15",
+"src": "os/util.c"
+},
+{
+"stock": "0xd7e8",
+"sym": "os_load_byte",
+"src": "os/fields.c"
+},
+{
+"stock": "0xe43c",
+"sym": "os_status_read",
+"src": "os/fields.c"
+},
+{
+"stock": "0xe350",
+"sym": "os_two",
+"src": "os/fields.c"
+},
+{
+"stock": "0x777c",
+"sym": "os_chan_hook_empty",
+"src": "os/fields.c"
+},
+{
+"stock": "0x10640",
+"sym": "os_crystal_slot_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0x12cac",
+"sym": "os_band_slot_get",
+"src": "os/fields.c"
+},
+{
+"stock": "0x108b4",
+"sym": "os_cell_put_a",
+"src": "os/fields.c"
+},
+{
+"stock": "0x109a4",
+"sym": "os_cell_put_b",
+"src": "os/fields.c"
+},
+{
+"stock": "0x10a94",
+"sym": "os_cell_put_64",
+"src": "os/fields.c"
+},
+{
+"stock": "0x10b74",
+"sym": "os_cell_put_32",
+"src": "os/fields.c"
+},
+{
+"stock": "0x11038",
+"sym": "os_cell_put_16",
+"src": "os/fields.c"
+},
+{
+"stock": "0x11094",
+"sym": "os_cell_get",
+"src": "os/fields.c"
+},
+{
+"stock": "0x1d3d0",
+"sym": "os_radio_hooks_cal",
+"src": "os/fields.c"
+},
+{
+"stock": "0x1d508",
+"sym": "os_once_cfg",
+"src": "os/util.c"
+},
+{
+"stock": "0x1d600",
+"sym": "os_bf_ctrl_reset",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3b8dc",
+"sym": "os_measure_element_init",
+"src": "os/util.c"
+},
+{
+"stock": "0x3b90c",
+"sym": "os_load_element_init",
+"src": "os/util.c"
+},
+{
+"stock": "0x3cbf0",
+"sym": "os_sta_short_preamble",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3cc0c",
+"sym": "os_sta_ldpc",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3cc60",
+"sym": "os_sta_legacy_rates",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3cc84",
+"sym": "os_sta_ht_rates",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3ced0",
+"sym": "os_sta_one_stream_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x3d5f0",
+"sym": "os_visit_is_spectral",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3dc6c",
+"sym": "os_visit_none",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3dc0c",
+"sym": "os_visit_rings_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0x2a23c",
+"sym": "os_addr_slot",
+"src": "os/fields.c"
+},
+{
+"stock": "0x10788",
+"sym": "os_cell_put_96",
+"src": "os/util.c"
+},
+{
+"stock": "0x10cd8",
+"sym": "os_cell_put_64_ext",
+"src": "os/util.c"
+},
+{
+"stock": "0x3d71c",
+"sym": "os_visit_answer",
+"src": "os/util.c"
+},
+{
+"stock": "0x3f6fc",
+"sym": "os_rate_chains_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x3fb34",
+"sym": "os_hash_find_masked",
+"src": "os/util.c"
+},
+{
+"stock": "0x3fc94",
+"sym": "os_hash_add",
+"src": "os/util.c"
+},
+{
+"stock": "0x3d7b0",
+"sym": "os_channel_word",
+"src": "os/util.c"
+},
+{
+"stock": "0x8858",
+"sym": "os_nearest",
+"src": "os/util.c"
+},
+{
+"stock": "0x161d8",
+"sym": "os_median",
+"src": "os/util.c"
+},
+{
+"stock": "0x26058",
+"sym": "os_scale",
+"src": "os/util.c"
+},
+{
+"stock": "0xd610",
+"sym": "os_tone_pins",
+"src": "os/util.c"
+},
+{
+"stock": "0x25f0",
+"sym": "os_memcpy",
+"src": "os/util.c"
+},
+{
+"stock": "0x21f0",
+"sym": "os_memset_std",
+"src": "os/util.c"
+},
+{
+"stock": "0x2a7a0",
+"sym": "os_host_rings_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x2a8b0",
+"sym": "os_ctl",
+"src": "os/util.c"
+},
+{
+"stock": "0x1f7f4",
+"sym": "os_rate_speed",
+"src": "os/util.c"
+},
+{
+"stock": "0x3ff94",
+"sym": "os_popcount",
+"src": "os/util.c"
+},
+{
+"stock": "0xf614",
+"sym": "os_code_table_clear",
+"src": "os/util.c"
+},
+{
+"stock": "0x28e8c",
+"sym": "os_bss_dtim_set",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3c6e4",
+"sym": "os_zero3",
+"src": "os/fields.c"
+},
+{
+"stock": "0xecfc",
+"sym": "os_radio_hooks_2",
+"src": "os/fields.c"
+},
+{
+"stock": "0xef1c",
+"sym": "os_code_find",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0xef60",
+"sym": "os_code_map_status",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0x4323c",
+"sym": "os_legacy_rate_number",
+"src": "os/fields.c"
+},
+{
+"stock": "0x12d9c",
+"sym": "os_chan_rescale3",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0x3c0c4",
+"sym": "os_reg_popcount",
+"src": "os/util.c"
+},
+{
+"stock": "0x3fbe4",
+"sym": "os_hash_find_exact",
+"src": "os/util.c"
+},
+{
+"stock": "0x3c9ec",
+"sym": "os_sta_width",
+"src": "os/util.c"
+},
+{
+"stock": "0x4017c",
+"sym": "os_rate_trial_begin",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3b380",
+"sym": "os_chan_map_code",
+"src": "os/fields.c"
+},
+{
+"stock": "0xad28",
+"sym": "os_tone_save",
+"src": "os/util.c"
+},
+{
+"stock": "0x34ef0",
+"sym": "os_rx_quota_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0x339d4",
+"sym": "os_mu_unit_bind",
+"src": "os/util.c"
+},
+{
+"stock": "0x36c8",
+"sym": "os_vht_time",
+"src": "os/util.c"
+},
+{
+"stock": "0x3738",
+"sym": "os_ht_time",
+"src": "os/util.c"
+},
+{
+"stock": "0x2032c",
+"sym": "os_radar_match",
+"src": "os/util.c"
+},
+{
+"stock": "0x20dc4",
+"sym": "os_radar_width_check",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4800864",
+"sym": "os_code_map_width",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0xd4807678",
+"sym": "os_rx_ctrl_bit2",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd4806858",
+"sym": "os_rx_enable",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd48078b4",
+"sym": "os_timer_run",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd4809cf8",
+"sym": "os_mu_leak_max_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd480b430",
+"sym": "os_zero4h",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd480b4e4",
+"sym": "os_fill5",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd4809d1c",
+"sym": "os_mu_report_start",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4805630",
+"sym": "os_spectral_run_set",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4807694",
+"sym": "os_irq_mask_a_set",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4806748",
+"sym": "os_own_addr_set_2",
+"src": "os/util.c"
+},
+{
+"stock": "0x1bf8",
+"sym": "os_cmd_bank_flag",
+"src": "os/bank.c"
+},
+{
+"stock": "0x2ef8",
+"sym": "os_bank_rmw",
+"src": "os/bank.c"
+},
+{
+"stock": "0x18bf8",
+"sym": "os_bank_prog",
+"src": "os/bank.c"
+},
+{
+"stock": "0x3b854",
+"sym": "os_radio_measure_on",
+"src": "os/bank.c"
+},
+{
+"stock": "0x3bc0c",
+"sym": "os_spectrum_mgmt_on",
+"src": "os/bank.c"
+},
+{
+"stock": "0x43de0",
+"sym": "os_pick",
+"src": "os/bank.c"
+},
+{
+"stock": "0x1efc",
+"sym": "os_cmd_download_part",
+"src": "os/obj.c"
+},
+{
+"stock": "0x4a94",
+"sym": "os_cmd_attenuation",
+"src": "os/obj.c"
+},
+{
+"stock": "0xe970",
+"sym": "os_bank_lists",
+"src": "os/obj.c"
+},
+{
+"stock": "0x393ac",
+"sym": "os_csa_wrapper_build",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3f790",
+"sym": "os_power_codes_number",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3be24",
+"sym": "os_country_set",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3be60",
+"sym": "os_country_clear",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3bea0",
+"sym": "os_beacon_tail_set",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3beec",
+"sym": "os_probe_tail_set",
+"src": "os/obj.c"
+},
+{
+"stock": "0x41d60",
+"sym": "os_rate_record_clear",
+"src": "os/obj.c"
+},
+{
+"stock": "0x3a078",
+"sym": "os_bss_defaults",
+"src": "os/obj.c"
+},
+{
+"stock": "0x27a0",
+"sym": "os_mac_dup",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3808",
+"sym": "os_frame_time",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x290c8",
+"sym": "os_hash_val",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x28f54",
+"sym": "os_key_group_bind",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x39eb8",
+"sym": "os_ht_second_patch",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3c8a0",
+"sym": "os_sta_records_init",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3cb10",
+"sym": "os_sta_short_gi",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3a020",
+"sym": "os_ht_second_set",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3b71c",
+"sym": "os_csa_announce",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x41e04",
+"sym": "os_rate_enter",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x40254",
+"sym": "os_rate_trial_restart",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x36228",
+"sym": "os_rate_record_cmd",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xd4800214",
+"sym": "os_cmd_counters",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xd4806dbc",
+"sym": "os_load_measure",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x434c8",
+"sym": "os_rate_entry",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x3f58c",
+"sym": "os_rate_code",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xedec",
+"sym": "os_req_code_kind0",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xedfc",
+"sym": "os_req_code_kind1",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xee38",
+"sym": "os_req_code_kind2",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x35af4",
+"sym": "os_rate_decode_cmd",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x38c4",
+"sym": "os_mac_rates_set",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0x432e0",
+"sym": "os_group_rate_set",
+"src": "os/sta_objects.c"
+},
+{
+"stock": "0xd48027d0",
+"sym": "os_nodes_quiet",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd4802f38",
+"sym": "os_node_timed_out",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4802fb4",
+"sym": "os_div1000",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4805678",
+"sym": "os_regs_set",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4809a28",
+"sym": "os_mu_report_again",
+"src": "os/util.c"
+},
+{
+"stock": "0xd480a4d0",
+"sym": "os_list_init",
+"src": "os/util.c"
+},
+{
+"stock": "0xd480b40c",
+"sym": "os_clear6",
+"src": "os/util.c"
+},
+{
+"stock": "0xd480a3dc",
+"sym": "os_list_add",
+"src": "os/util.c"
+},
+{
+"stock": "0xd48006e8",
+"sym": "os_rate_base",
+"src": "os/util.c"
+},
+{
+"stock": "0xd4806d98",
+"sym": "os_aifs_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4807888",
+"sym": "os_clock_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480b448",
+"sym": "os_mac_copy",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480b47c",
+"sym": "os_copy8",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480b4c0",
+"sym": "os_copy8h",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd48062e4",
+"sym": "os_pair_reg_read",
+"src": "os/util.c"
+},
+{
+"stock": "0xd48076bc",
+"sym": "os_bssid_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480778c",
+"sym": "os_own_addr_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd48005a8",
+"sym": "os_sum_is1",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4806874",
+"sym": "os_access_waits_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4806f3c",
+"sym": "os_iface_highest",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4806fd8",
+"sym": "os_beacon_slots_trim",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480771c",
+"sym": "os_dtim_set",
+"src": "os/sta.c"
+},
+{
+"stock": "0xd48077d8",
+"sym": "os_ssid_regs_set",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd48078d8",
+"sym": "os_addr_find",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd4807d10",
+"sym": "os_addr_get",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480a434",
+"sym": "os_list_del",
+"src": "os/mac.c"
+},
+{
+"stock": "0x6f50",
+"sym": "os_clk_mode",
+"src": "os/hw.c"
+},
+{
+"stock": "0x778c",
+"sym": "os_hw_xfer_byte",
+"src": "os/hw.c"
+},
+{
+"stock": "0x7654",
+"sym": "os_flash_read_byte",
+"src": "os/hw.c"
+},
+{
+"stock": "0x75a4",
+"sym": "os_flash_read_word",
+"src": "os/hw.c"
+},
+{
+"stock": "0x7a20",
+"sym": "os_hw_init",
+"src": "os/hw.c"
+},
+{
+"stock": "0x3b94c",
+"sym": "os_load_timer_stop",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0x21c68",
+"sym": "os_rpc_call",
+"src": "os/mem.c"
+},
+{
+"stock": "0x2e3c",
+"sym": "os_timer_start",
+"src": "os/hw.c"
+},
+{
+"stock": "0xe504",
+"sym": "os_chan_cmd_bank0",
+"src": "os/hw.c"
+},
+{
+"stock": "0x359f8",
+"sym": "os_peer_enter_cmd",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x311c",
+"sym": "os_timing",
+"src": "os/mac.c"
+},
+{
+"stock": "0x35f9c",
+"sym": "os_attenuation_set",
+"src": "os/bank.c"
+},
+{
+"stock": "0x1d674",
+"sym": "os_sta_addr_regs_clear",
+"src": "os/mac.c"
+},
+{
+"stock": "0x3f238",
+"sym": "os_slot_addr",
+"src": "os/mac.c"
+},
+{
+"stock": "0x62bc",
+"sym": "os_regs_clr",
+"src": "os/util.c"
+},
+{
+"stock": "0x13d0c",
+"sym": "os_bank_setup",
+"src": "os/bank.c"
+},
+{
+"stock": "0x11f60",
+"sym": "os_cal_2ghz_loaded",
+"src": "os/fields.c"
+},
+{
+"stock": "0x43ea0",
+"sym": "os_rate_session_on",
+"src": "os/obj.c"
+},
+{
+"stock": "0x43eb8",
+"sym": "os_rate_session_off",
+"src": "os/obj.c"
+},
+{
+"stock": "0x70a0",
+"sym": "os_reg_read",
+"src": "os/hw.c"
+},
+{
+"stock": "0x73b4",
+"sym": "os_reg_write",
+"src": "os/hw.c"
+},
+{
+"stock": "0x2f20",
+"sym": "os_reg_field_set",
+"src": "os/hw.c"
+},
+{
+"stock": "0x82d4",
+"sym": "os_reg_or",
+"src": "os/hw.c"
+},
+{
+"stock": "0x82f8",
+"sym": "os_reg_bic",
+"src": "os/hw.c"
+},
+{
+"stock": "0x7578",
+"sym": "os_reg_list_play",
+"src": "os/hw.c"
+},
+{
+"stock": "0x8360",
+"sym": "os_reg_list_pick",
+"src": "os/hw.c"
+},
+{
+"stock": "0x13b68",
+"sym": "os_reg_low2",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd780",
+"sym": "os_chip_info",
+"src": "os/hw.c"
+},
+{
+"stock": "0x11f48",
+"sym": "os_cal_loaded_byte",
+"src": "os/boot.c"
+},
+{
+"stock": "0x11f54",
+"sym": "os_cal_5ghz_loaded",
+"src": "os/boot.c"
+},
+{
+"stock": "0x43d74",
+"sym": "os_tx_chains",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd4805624",
+"sym": "os_spectral_running",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd48076b0",
+"sym": "os_mac_reg_2e4_set",
+"src": "os/boot.c"
+},
+{
+"stock": "0x20fd8",
+"sym": "os_left_out",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd480766c",
+"sym": "os_reg_put_640",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd4802fa4",
+"sym": "os_nodes_wake",
+"src": "os/hw.c"
+},
+{
+"stock": "0x5608",
+"sym": "os_cmd_radio_again",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd4806d48",
+"sym": "os_cw_min_set",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd4806d68",
+"sym": "os_cw_max_set",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd480986c",
+"sym": "os_mu_report_place",
+"src": "os/hw.c"
+},
+{
+"stock": "0x6918",
+"sym": "os_ring_push2",
+"src": "os/ring.c"
+},
+{
+"stock": "0x6998",
+"sym": "os_ring_push1",
+"src": "os/ring.c"
+},
+{
+"stock": "0x1070",
+"sym": "os_trace",
+"src": "os/ring.c"
+},
+{
+"stock": "0x10fc",
+"sym": "os_event_set_80",
+"src": "os/irq.c"
+},
+{
+"stock": "0x12a4",
+"sym": "os_event_set_10",
+"src": "os/irq.c"
+},
+{
+"stock": "0x12dc",
+"sym": "os_event_set_20",
+"src": "os/irq.c"
+},
+{
+"stock": "0x1314",
+"sym": "os_event_set_40",
+"src": "os/irq.c"
+},
+{
+"stock": "0xc3b4",
+"sym": "os_radio_timer_mode",
+"src": "os/boot.c"
+},
+{
+"stock": "0x6da0",
+"sym": "os_chip_up",
+"src": "os/boot.c"
+},
+{
+"stock": "0x17b8",
+"sym": "os_app_start",
+"src": "os/boot.c"
+},
+{
+"stock": "0x77cc",
+"sym": "os_hw_put",
+"src": "os/hw.c"
+},
+{
+"stock": "0x7808",
+"sym": "os_hw_list_play",
+"src": "os/hw.c"
+},
+{
+"stock": "0xbd94",
+"sym": "os_hw_list_pick",
+"src": "os/hw.c"
+},
+{
+"stock": "0xbdb0",
+"sym": "os_hw_trim",
+"src": "os/hw.c"
+},
+{
+"stock": "0x645c",
+"sym": "os_hw_read",
+"src": "os/hw.c"
+},
+{
+"stock": "0x201ac",
+"sym": "os_radar_stop",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x63a0",
+"sym": "os_clk_sync",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x5820",
+"sym": "os_cmd_stats_on",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x5860",
+"sym": "os_cfg_mac_addr",
+"src": "os/hw.c"
+},
+{
+"stock": "0x5b4",
+"sym": "os_pmcr_set",
+"src": "os/boot.c"
+},
+{
+"stock": "0x5d4",
+"sym": "os_pmuser_set",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd480b014",
+"sym": "os_cpu_id",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd480b050",
+"sym": "os_actlr_smp_on",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd480b084",
+"sym": "os_actlr_fw_on",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd480b03c",
+"sym": "os_periph_set",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd480b0a4",
+"sym": "os_periph_put",
+"src": "os/hw.c"
+},
+{
+"stock": "0x1f30",
+"sym": "os_cmd_download_end",
+"src": "os/boot.c"
+},
+{
+"stock": "0x6bd0",
+"sym": "os_device_init",
+"src": "os/boot.c"
+},
+{
+"stock": "0x3f0c8",
+"sym": "os_desc_tables",
+"src": "os/boot.c"
+},
+{
+"stock": "0x33294",
+"sym": "os_uapsd_set",
+"src": "os/boot.c"
+},
+{
+"stock": "0xfe88",
+"sym": "os_slot_enter_value",
+"src": "os/boot.c"
+},
+{
+"stock": "0xa474",
+"sym": "os_radio_clock_set",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x1d9e0",
+"sym": "os_sta_addr_reg_remove",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x2a804",
+"sym": "os_req",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x307e0",
+"sym": "os_mu_unit_reset",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x30e40",
+"sym": "os_mu_unit_free",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x36304",
+"sym": "os_reply_varlen",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x36378",
+"sym": "os_reply_ok",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x363e4",
+"sym": "os_reply_fail",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x33434",
+"sym": "os_queues_enabled_set",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x397d0",
+"sym": "os_bss_rates_load",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x42d8c",
+"sym": "os_rate_goodput_init",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x29464",
+"sym": "os_slot_flag",
+"src": "os/cau.c"
+},
+{
+"stock": "0xd4806474",
+"sym": "os_cau_xfer",
+"src": "os/cau.c"
+},
+{
+"stock": "0x3554",
+"sym": "os_edca_start",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x570c",
+"sym": "os_radio_hold",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0xab10",
+"sym": "os_temp_base_read",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0xaba8",
+"sym": "os_temp_read",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0xe3a0",
+"sym": "os_cmd_pull",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x10e18",
+"sym": "os_slot_enter_table",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x13f60",
+"sym": "os_reg_mode",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x1f468",
+"sym": "os_chains_choose",
+"src": "os/fields.c"
+},
+{
+"stock": "0x25458",
+"sym": "os_desc_post",
+"src": "os/ring.c"
+},
+{
+"stock": "0x20fe4",
+"sym": "os_const_mac_block",
+"src": "os/fields.c"
+},
+{
+"stock": "0x20fec",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x20ff4",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x20ffc",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x21004",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x2101c",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x210b8",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x210c0",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd48082f4",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd480833c",
+"sym": "os_left_out",
+"src": "os/fields.c"
+},
+{
+"stock": "0x2100c",
+"sym": "os_const_226",
+"src": "os/fields.c"
+},
+{
+"stock": "0xd4808330",
+"sym": "os_const_ff",
+"src": "os/fields.c"
+},
+{
+"stock": "0x43e10",
+"sym": "os_rate_map_column",
+"src": "os/fields.c"
+},
+{
+"stock": "0x624",
+"sym": "os_pmcnten_set",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3eb74",
+"sym": "os_acnt_alloc",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0x3ec44",
+"sym": "os_acnt_note",
+"src": "os/util.c"
+},
+{
+"stock": "0x3ed1c",
+"sym": "os_acnt_note_word",
+"src": "os/util.c"
+},
+{
+"stock": "0x3d61c",
+"sym": "os_class",
+"src": "os/sta.c"
+},
+{
+"stock": "0xf304",
+"sym": "os_reg_slot",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x1381c",
+"sym": "os_setup_save",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x139fc",
+"sym": "os_setup_load",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x335c8",
+"sym": "os_queues_limit",
+"src": "os/block_limits.c"
+},
+{
+"stock": "0x337b8",
+"sym": "os_queue_limit",
+"src": "os/block_limits.c"
+},
+{
+"stock": "0x35d6c",
+"sym": "os_sta_amsdu_cmd",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x3577c",
+"sym": "os_fixed_rate_cmd",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x7cd0",
+"sym": "os_gain_setup",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0x6504",
+"sym": "os_board_read",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0xd6e0",
+"sym": "os_delay",
+"src": "os/util.c"
+},
+{
+"stock": "0x43d80",
+"sym": "os_tried_rates_chains",
+"src": "os/cau.c"
+},
+{
+"stock": "0xd4808410",
+"sym": "os_mu_timer_run",
+"src": "os/obj.c"
+},
+{
+"stock": "0xd480a574",
+"sym": "os_timer_core_exclude",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480980c",
+"sym": "os_mu_group_mark",
+"src": "os/obj.c"
+},
+{
+"stock": "0xd480495c",
+"sym": "os_reg_pairs",
+"src": "os/cau.c"
+},
+{
+"stock": "0x39c2c",
+"sym": "os_erp_set",
+"src": "os/cau.c"
+},
+{
+"stock": "0xd4800454",
+"sym": "os_cmd_clock_read",
+"src": "os/cau.c"
+},
+{
+"stock": "0x1fb94",
+"sym": "os_cau_load",
+"src": "os/cau.c"
+},
+{
+"stock": "0xd4807d98",
+"sym": "os_beacons_hold",
+"src": "os/cau.c"
+},
+{
+"stock": "0xacf0",
+"sym": "os_strobe",
+"src": "os/hw.c"
+},
+{
+"stock": "0xacb0",
+"sym": "os_temp_diff",
+"src": "os/hw.c"
+},
+{
+"stock": "0x294c0",
+"sym": "os_queue_limit_call",
+"src": "os/cau.c"
+},
+{
+"stock": "0x1fc34",
+"sym": "os_cau_fill",
+"src": "os/cau.c"
+},
+{
+"stock": "0xd4807ecc",
+"sym": "os_state_wait",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd4809754",
+"sym": "os_mu_settings",
+"src": "os/unit.c"
+},
+{
+"stock": "0x1b174",
+"sym": "os_reg_cfg",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x29d94",
+"sym": "os_sta_init",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0xd48098cc",
+"sym": "os_mu_report_send",
+"src": "os/unit.c"
+},
+{
+"stock": "0xd48094d0",
+"sym": "os_mu_station_add",
+"src": "os/unit.c"
+},
+{
+"stock": "0xd480796c",
+"sym": "os_own_addr_put",
+"src": "os/unit.c"
+},
+{
+"stock": "0x1cd78",
+"sym": "os_reg_init",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x19c8c",
+"sym": "os_mode_tune",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x3d3a0",
+"sym": "os_chan_idx",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0xd48071fc",
+"sym": "os_beacon_clock_set",
+"src": "os/unit.c"
+},
+{
+"stock": "0xd480630c",
+"sym": "os_pair_reg_write",
+"src": "os/hw.c"
+},
+{
+"stock": "0xe638",
+"sym": "os_pair_regs_clear",
+"src": "os/hw.c"
+},
+{
+"stock": "0x36130",
+"sym": "os_offchan_power_set",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0xd4807414",
+"sym": "os_iface_on",
+"src": "os/unit.c"
+},
+{
+"stock": "0xd4807514",
+"sym": "os_iface_off",
+"src": "os/unit.c"
+},
+{
+"stock": "0xd48049e0",
+"sym": "os_stations_heard",
+"src": "os/unit.c"
+},
+{
+"stock": "0x4031c",
+"sym": "os_rate_word_build",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x40518",
+"sym": "os_rate_enter_new",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x1acd4",
+"sym": "os_banks_run",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x7ffc",
+"sym": "os_gain_set",
+"src": "os/chan_records.c"
+},
+{
+"stock": "0x1bc8",
+"sym": "os_cmd_trace_block",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0xf040",
+"sym": "os_code_table_reset",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x11224",
+"sym": "os_rec_put",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x11274",
+"sym": "os_rec_get",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x21034",
+"sym": "os_tx_restart_irq_a",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x21070",
+"sym": "os_tx_restart_irq_b",
+"src": "os/sta.c"
+},
+{
+"stock": "0x28ea0",
+"sym": "os_blk_call",
+"src": "os/util.c"
+},
+{
+"stock": "0x35ad0",
+"sym": "os_mu_group_cmd",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x3bfc4",
+"sym": "os_beacon_now",
+"src": "os/sta.c"
+},
+{
+"stock": "0x2050",
+"sym": "os_cmd_ht_caps",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x12cfc",
+"sym": "os_tab4_get",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x12a5c",
+"sym": "os_tab2_get_a",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x12b14",
+"sym": "os_tab2_get_b",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x12bcc",
+"sym": "os_tab2_get_pair",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x58dc",
+"sym": "os_cmd_slot_preamble",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x1f720",
+"sym": "os_answer_rates_read",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x20434",
+"sym": "os_radar_poll",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x28e58",
+"sym": "os_beacon_next",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x29070",
+"sym": "os_key_mark_cmd",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x2b344",
+"sym": "os_rx_stamp_set",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x39e60",
+"sym": "os_ht_protection_set",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x3c928",
+"sym": "os_sta_record_clear",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x3cf74",
+"sym": "os_rate_stations_reset",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0xe358",
+"sym": "os_hostcmd_buf",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x28ecc",
+"sym": "os_cont_tx_memory_get",
+"src": "os/sta.c"
+},
+{
+"stock": "0x361a8",
+"sym": "os_beacon_width_cmd",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3c6f8",
+"sym": "os_list_pop",
+"src": "os/sta.c"
+},
+{
+"stock": "0x35ef0",
+"sym": "os_cmd_channel_info",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x2019c",
+"sym": "os_radar_start",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x20094",
+"sym": "os_radar_setup",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x16ae0",
+"sym": "os_bank_tab_rows",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x1826c",
+"sym": "os_bank_tab_passes",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x19760",
+"sym": "os_bank_mode",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x3f344",
+"sym": "os_power_codes_memory_get",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x3b038",
+"sym": "os_beacon_memory_get",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x7ac8",
+"sym": "os_spi_read",
+"src": "os/hw.c"
+},
+{
+"stock": "0xd4800780",
+"sym": "os_rec_find_freq",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0x3dd04",
+"sym": "os_visit_own",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x561c",
+"sym": "os_channel_note",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x41c90",
+"sym": "os_rate_record_init",
+"src": "os/node_slots.c"
+},
+{
+"stock": "0xd4802300",
+"sym": "os_node_chk",
+"src": "os/cfg.c"
+},
+{
+"stock": "0xd4807b60",
+"sym": "os_iface_remove",
+"src": "os/cfg.c"
+},
+{
+"stock": "0xf064",
+"sym": "os_code_table_get",
+"src": "os/radio.c"
+},
+{
+"stock": "0x192c",
+"sym": "os_cmd_firmware_info",
+"src": "os/radio.c"
+},
+{
+"stock": "0xe678",
+"sym": "os_bank_regs_single",
+"src": "os/bank.c"
+},
+{
+"stock": "0xe7e0",
+"sym": "os_bank_regs_pair",
+"src": "os/bank.c"
+},
+{
+"stock": "0x3fd4",
+"sym": "os_radio_pause",
+"src": "os/irq.c"
+},
+{
+"stock": "0x4530",
+"sym": "os_blk_note",
+"src": "os/irq.c"
+},
+{
+"stock": "0x14e8c",
+"sym": "os_bank_tab_service",
+"src": "os/bank.c"
+},
+{
+"stock": "0x34ff0",
+"sym": "os_rx_quota_cmd",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0x43a5c",
+"sym": "os_rate_station_reset",
+"src": "os/bank.c"
+},
+{
+"stock": "0x3f378",
+"sym": "os_power_codes_set",
+"src": "os/bank.c"
+},
+{
+"stock": "0x837c",
+"sym": "os_chan_map_index",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0xd48056a4",
+"sym": "os_spectral_setup",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0x213e8",
+"sym": "os_rx_restart",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd48002b4",
+"sym": "os_cmd_stat_diff",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd4807bf8",
+"sym": "os_iface_add",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0x34d2c",
+"sym": "os_key_cmd",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd4809634",
+"sym": "os_mu_station_drop",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd4803aa8",
+"sym": "os_interp",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd4803bbc",
+"sym": "os_port_settings_load",
+"src": "os/pkt_ctl.c"
+},
+{
+"stock": "0xd480a616",
+"sym": "os_lsl64",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a634",
+"sym": "os_lsr64",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480ad76",
+"sym": "os_asr64",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a678",
+"sym": "os_memmove_lib",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a6f6",
+"sym": "os_strcpy",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a654",
+"sym": "os_rand",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a6b8",
+"sym": "os_memset_lib",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a6dc",
+"sym": "os_memcmp_lib",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480ad9c",
+"sym": "os_ctype_cell",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480b4fc",
+"sym": "os_errno_cell",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480af8c",
+"sym": "os_digit",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480ada4",
+"sym": "os_strtoul",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a708",
+"sym": "os_strtol",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480abce",
+"sym": "os_f2i",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ac00",
+"sym": "os_f2u",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ac66",
+"sym": "os_f2d",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480a82a",
+"sym": "os_fmul",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ac28",
+"sym": "os_double_to_int",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480001c",
+"sym": "os_mac_init",
+"src": "os/mac.c"
+},
+{
+"stock": "0x2b3e4",
+"sym": "os_node_flush",
+"src": "os/mac.c"
+},
+{
+"stock": "0xd480a77a",
+"sym": "os_fadd",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ab76",
+"sym": "os_i2f",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ab88",
+"sym": "os_u2f",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480a896",
+"sym": "os_fdiv",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480acdc",
+"sym": "os_d2f",
+"src": "os/lib_float.c"
+},
+{
+"stock": "0xd480ab48",
+"sym": "os_scalbn_lib",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480aec4",
+"sym": "os_dnorm",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480ab92",
+"sym": "os_int_to_double",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480abb4",
+"sym": "os_u2d",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480a916",
+"sym": "os_dadd",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480aa64",
+"sym": "os_dmul",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0x2b19c",
+"sym": "os_rx_ring_restart",
+"src": "os/ring.c"
+},
+{
+"stock": "0xcd5c",
+"sym": "os_rf_cfg",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1f95c",
+"sym": "os_cau_tab",
+"src": "os/cau.c"
+},
+{
+"stock": "0x326c",
+"sym": "os_band_times",
+"src": "os/cau.c"
+},
+{
+"stock": "0xba68",
+"sym": "os_blob_load_radio",
+"src": "os/radio.c"
+},
+{
+"stock": "0xb3e4",
+"sym": "os_tone_mode",
+"src": "os/radio.c"
+},
+{
+"stock": "0xd4805d44",
+"sym": "os_region_read",
+"src": "os/phy.c"
+},
+{
+"stock": "0x1332c",
+"sym": "os_pwr_tab",
+"src": "os/radio.c"
+},
+{
+"stock": "0xd48065fc",
+"sym": "os_phy_init",
+"src": "os/phy.c"
+},
+{
+"stock": "0xcf9c",
+"sym": "os_rf_mode",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1747c",
+"sym": "os_pwr_prog",
+"src": "os/power.c"
+},
+{
+"stock": "0x406ac",
+"sym": "os_mu_rates_plan",
+"src": "os/power.c"
+},
+{
+"stock": "0x28bb8",
+"sym": "os_mu_group_set",
+"src": "os/unit.c"
+},
+{
+"stock": "0x3a98",
+"sym": "os_answer_rates_set",
+"src": "os/phy.c"
+},
+{
+"stock": "0x20b4",
+"sym": "os_init",
+"src": "os/boot.c"
+},
+{
+"stock": "0x12098",
+"sym": "os_cal_load_trim",
+"src": "os/boot.c"
+},
+{
+"stock": "0x21358",
+"sym": "os_quiesce",
+"src": "os/boot.c"
+},
+{
+"stock": "0x43ed0",
+"sym": "os_rate_memory_init",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd480204c",
+"sym": "os_boot_config_read",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3db24",
+"sym": "os_visit_init",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd4",
+"sym": "os_cpsr_mask_d4",
+"src": "os/irq.c"
+},
+{
+"stock": "0x23a0",
+"sym": "os_sem_put",
+"src": "os/mem.c"
+},
+{
+"stock": "0xe44c",
+"sym": "os_tab_init_regs",
+"src": "os/bank.c"
+},
+{
+"stock": "0x32d20",
+"sym": "os_tim_build",
+"src": "os/unit.c"
+},
+{
+"stock": "0x29114",
+"sym": "os_key_station_bind",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x419c",
+"sym": "os_clk_retune",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x3a174",
+"sym": "os_beacon_build",
+"src": "os/beacon.c"
+},
+{
+"stock": "0xd480ac8c",
+"sym": "os_dcmp_reversed",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0xd480acb4",
+"sym": "os_dcmp_direct",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0x87d0",
+"sym": "os_dround",
+"src": "os/lib_double.c"
+},
+{
+"stock": "0x205a0",
+"sym": "os_radar_scan",
+"src": "os/radar_scan.c"
+},
+{
+"stock": "0x17a58",
+"sym": "os_cal_scan",
+"src": "os/cal_iq.c"
+},
+{
+"stock": "0x40b44",
+"sym": "os_rates_plan",
+"src": "os/sta_plan.c"
+},
+{
+"stock": "0xd4804fb8",
+"sym": "os_measure_report",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x15764",
+"sym": "os_gain_adj",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x3b884",
+"sym": "os_radio_measure_off",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3bc3c",
+"sym": "os_spectrum_mgmt_off",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3bb88",
+"sym": "os_load_timer_start",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3bc94",
+"sym": "os_power_constraint_set",
+"src": "os/sta.c"
+},
+{
+"stock": "0xf2dc",
+"sym": "os_code_table_ask",
+"src": "os/sta.c"
+},
+{
+"stock": "0xf194",
+"sym": "os_code_table_put",
+"src": "os/sta.c"
+},
+{
+"stock": "0xd4807e38",
+"sym": "os_beacons_release",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3f844",
+"sym": "os_power_codes_channel",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0xb7a4",
+"sym": "os_gain_sync",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0x2a910",
+"sym": "os_cipher_run",
+"src": "os/sec.c"
+},
+{
+"stock": "0x2a29c",
+"sym": "os_sta_tab_init",
+"src": "os/sec.c"
+},
+{
+"stock": "0xd4807f78",
+"sym": "os_chan_words",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x4c64",
+"sym": "os_chan_switch",
+"src": "os/chan_switch.c"
+},
+{
+"stock": "0x36454",
+"sym": "os_hcmd",
+"src": "os/cmd_dispatch.c"
+},
+{
+"stock": "0x10010",
+"sym": "os_pick_rate",
+"src": "os/rate.c"
+},
+{
+"stock": "0x13bd8",
+"sym": "os_phy_reset",
+"src": "os/rate.c"
+},
+{
+"stock": "0x12300",
+"sym": "os_rate_level",
+"src": "os/rate.c"
+},
+{
+"stock": "0x3fd34",
+"sym": "os_hash_flush",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x308b4",
+"sym": "os_queue_sort",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x32f08",
+"sym": "os_sta_sleep",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x33464",
+"sym": "os_sta_free",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x39cf8",
+"sym": "os_ht_patch",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x1f5e4",
+"sym": "os_answer_rates_write",
+"src": "os/radio.c"
+},
+{
+"stock": "0x41b40",
+"sym": "os_rate_record_plan",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1c108",
+"sym": "os_radio_init",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1c244",
+"sym": "os_radio_calib",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1835c",
+"sym": "os_phy_cal_capture",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x18d38",
+"sym": "os_cal_run_full",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x18f48",
+"sym": "os_cal_run_again",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x1514c",
+"sym": "os_chain_meas",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x15420",
+"sym": "os_gain_scan",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x15898",
+"sym": "os_gain_cal",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x16264",
+"sym": "os_phy_cap_band0",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x16bdc",
+"sym": "os_phy_cap_band1",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x16630",
+"sym": "os_phy_cal_band0",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x16fa8",
+"sym": "os_phy_cal_band1",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x1b338",
+"sym": "os_radio_cal",
+"src": "os/cal_phy.c"
+},
+{
+"stock": "0x148a8",
+"sym": "os_cal_probe_scan",
+"src": "os/cal_iq.c"
+},
+{
+"stock": "0x14050",
+"sym": "os_cal_probe_mode",
+"src": "os/cal_iq.c"
+},
+{
+"stock": "0x14d40",
+"sym": "os_cal_all",
+"src": "os/cal_iq.c"
+},
+{
+"stock": "0x19938",
+"sym": "os_chain_probe",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0x19ed8",
+"sym": "os_radio_start",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0x8a00",
+"sym": "os_cal_regs",
+"src": "os/chan_tune.c"
+},
+{
+"stock": "0x8b4c",
+"sym": "os_chan_setup",
+"src": "os/chan_tune.c"
+},
+{
+"stock": "0x261c0",
+"sym": "os_tx_build",
+"src": "os/tx_build.c"
+},
+{
+"stock": "0x27a84",
+"sym": "os_unit_answered",
+"src": "os/tx_queue_events.c"
+},
+{
+"stock": "0x27eb4",
+"sym": "os_txq_events",
+"src": "os/tx_queue_events.c"
+},
+{
+"stock": "0x2ada0",
+"sym": "os_rx_poll",
+"src": "os/tx_queue_events.c"
+},
+{
+"stock": "0x2fb88",
+"sym": "os_req_start",
+"src": "os/ring_reap.c"
+},
+{
+"stock": "0x2254",
+"sym": "os_pool_alloc",
+"src": "os/mem.c"
+},
+{
+"stock": "0x23a8",
+"sym": "os_alloc_pool1",
+"src": "os/mem.c"
+},
+{
+"stock": "0x2410",
+"sym": "os_alloc_pool3",
+"src": "os/mem.c"
+},
+{
+"stock": "0x2478",
+"sym": "os_alloc_pool0",
+"src": "os/mem.c"
+},
+{
+"stock": "0x24e0",
+"sym": "os_alloc_pool2",
+"src": "os/mem.c"
+},
+{
+"stock": "0x1c40",
+"sym": "os_memmap_init",
+"src": "os/mem.c"
+},
+{
+"stock": "0x33bd0",
+"sym": "os_tmr_init",
+"src": "os/mem.c"
+},
+{
+"stock": "0x81c",
+"sym": "os_ttb_init",
+"src": "os/mem.c"
+},
+{
+"stock": "0xd48030f4",
+"sym": "os_cfg_load_power",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd480322c",
+"sym": "os_cfg_load_records",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd48034b0",
+"sym": "os_cfg_load_chains",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd4803d88",
+"sym": "os_cfg_init_flash",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd4804bf8",
+"sym": "os_rm_start",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd48019b4",
+"sym": "os_blob_load_flash",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd4800e30",
+"sym": "os_rate_load",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd4801cd0",
+"sym": "os_cfg_boot",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd4801164",
+"sym": "os_cfg_walk",
+"src": "os/cfg_flash.c"
+},
+{
+"stock": "0xd480371c",
+"sym": "os_bank_prof",
+"src": "os/cal_tlv_load.c"
+},
+{
+"stock": "0xd4804d38",
+"sym": "os_measure_ask",
+"src": "os/cal_tlv_load.c"
+},
+{
+"stock": "0xd4803ebc",
+"sym": "os_cal_lookup",
+"src": "os/cal_tlv_load.c"
+},
+{
+"stock": "0xd4804598",
+"sym": "os_chan_cal",
+"src": "os/cal_tlv_load.c"
+},
+{
+"stock": "0xd480606c",
+"sym": "os_cmd_pump",
+"src": "os/cal_tlv_load.c"
+},
+{
+"stock": "0x1d78c",
+"sym": "os_cam_add",
+"src": "os/sta_cam_bss_step.c"
+},
+{
+"stock": "0x3cfd4",
+"sym": "os_sta_filter",
+"src": "os/sta_cam_bss_step.c"
+},
+{
+"stock": "0x3d818",
+"sym": "os_radio_channel_set",
+"src": "os/sta_cam_bss_step.c"
+},
+{
+"stock": "0x3aac4",
+"sym": "os_bss_step",
+"src": "os/sta_cam_bss_step.c"
+},
+{
+"stock": "0x32994",
+"sym": "os_unit_finish",
+"src": "os/tx_unit_finish.c"
+},
+{
+"stock": "0x349a8",
+"sym": "os_block_ack_cmd",
+"src": "os/tx_unit_finish.c"
+},
+{
+"stock": "0x282ec",
+"sym": "os_tx_reset",
+"src": "os/tx_unit_finish.c"
+},
+{
+"stock": "0xd480208c",
+"sym": "os_node_done",
+"src": "os/node.c"
+},
+{
+"stock": "0xd4802194",
+"sym": "os_node_run",
+"src": "os/node.c"
+},
+{
+"stock": "0xd48025b8",
+"sym": "os_node_pump",
+"src": "os/node.c"
+},
+{
+"stock": "0x28b0",
+"sym": "os_tick",
+"src": "os/node.c"
+},
+{
+"stock": "0xd48028a8",
+"sym": "os_sched",
+"src": "os/node.c"
+},
+{
+"stock": "0x2ca54",
+"sym": "os_ro_expire",
+"src": "os/rx_reorder.c"
+},
+{
+"stock": "0x2b5a0",
+"sym": "os_ro_rx",
+"src": "os/rx_reorder.c"
+},
+{
+"stock": "0x1d254",
+"sym": "os_sweep",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0x1cf34",
+"sym": "os_retune",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0x1aecc",
+"sym": "os_cal_full",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0xcb78",
+"sym": "os_radio_up",
+"src": "os/radio_start.c"
+},
+{
+"stock": "0x9a68",
+"sym": "os_chan_tune",
+"src": "os/chan_tune.c"
+},
+{
+"stock": "0x191c4",
+"sym": "os_capture",
+"src": "os/cal_iq.c"
+},
+{
+"stock": "0x3cd88",
+"sym": "os_sta_record_fill",
+"src": "os/phy_bringup.c"
+},
+{
+"stock": "0xd48069bc",
+"sym": "os_phy_bringup",
+"src": "os/phy_bringup.c"
+},
+{
+"stock": "0x295c0",
+"sym": "os_node_alloc",
+"src": "os/phy_bringup.c"
+},
+{
+"stock": "0x3523c",
+"sym": "os_sta_work",
+"src": "os/sta.c"
+},
+{
+"stock": "0x12e64",
+"sym": "os_phase_interp",
+"src": "os/chan_map.c"
+},
+{
+"stock": "0x22644",
+"sym": "os_drv_tables_init",
+"src": "os/boot_drv_tables.c"
+},
+{
+"stock": "0x239f4",
+"sym": "os_dp_post",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x238e4",
+"sym": "os_dp_done",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x254fc",
+"sym": "os_dp_tx_done",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x2d3d8",
+"sym": "os_host_rxdone_push",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x25388",
+"sym": "os_host_tx_pull",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x2d2a0",
+"sym": "os_host_rx_pull",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x3de9c",
+"sym": "os_visit_pull",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x2d090",
+"sym": "os_ecu_rx_done",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x255cc",
+"sym": "os_host_txdone_push",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0xd480811c",
+"sym": "os_ecu_check",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x435f4",
+"sym": "os_rate_node",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x28ac8",
+"sym": "os_rate_done",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x3ef50",
+"sym": "os_acnt_push",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x3c75c",
+"sym": "os_list_push_first",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x41f50",
+"sym": "os_rate_verdict",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x25c60",
+"sym": "os_dp_queue",
+"src": "os/dp_task.c"
+},
+{
+"stock": "0x2493c",
+"sym": "os_frame_queue",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0x32598",
+"sym": "os_slot_posted",
+"src": "os/unit.c"
+},
+{
+"stock": "0x30698",
+"sym": "os_tx_quota_step",
+"src": "os/unit.c"
+},
+{
+"stock": "0x3dfa4",
+"sym": "os_visit_next",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0x4242c",
+"sym": "os_rate_step",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x24e18",
+"sym": "os_frames_post_run",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x437f4",
+"sym": "os_rate_pick",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x43964",
+"sym": "os_rate_tick",
+"src": "os/rate_node.c"
+},
+{
+"stock": "0x34110",
+"sym": "os_ndpa_send",
+"src": "os/mu.c"
+},
+{
+"stock": "0x3cee8",
+"sym": "os_ndpa_gate",
+"src": "os/mu.c"
+},
+{
+"stock": "0x3c1c0",
+"sym": "os_probe_resp_build",
+"src": "os/beacon.c"
+},
+{
+"stock": "0x396bc",
+"sym": "os_probe_resp",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x25abc",
+"sym": "os_ecu_tx_done",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x2f9a0",
+"sym": "os_sta_level_set",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x43908",
+"sym": "os_queues_limit_rate",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x3da70",
+"sym": "os_visit_give_up",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0x3e994",
+"sym": "os_visit_spectral_turn",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x24db0",
+"sym": "os_frames_queue",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x2a09c",
+"sym": "os_offchan_queue_get",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x23b58",
+"sym": "os_tx_copy_place",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x3e54c",
+"sym": "os_visit_end",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x3e470",
+"sym": "os_visit_frame_done",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x24800",
+"sym": "os_raw_frame_post",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x2580c",
+"sym": "os_tx_pack",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x24004",
+"sym": "os_tx_desc",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x3ff24",
+"sym": "os_ticks",
+"src": "os/fields.c"
+},
+{
+"stock": "0x3fe0c",
+"sym": "os_sta_find_first",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x2f74c",
+"sym": "os_rx_copy",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0x3e6d4",
+"sym": "os_visit_frame_turn",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x24580",
+"sym": "os_tx_post1",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x243c8",
+"sym": "os_tx_post",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x30a80",
+"sym": "os_tx_fill_ring",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0xe5a4",
+"sym": "os_chan_cmd_bank1",
+"src": "os/sec.c"
+},
+{
+"stock": "0xe224",
+"sym": "os_sec_load",
+"src": "os/sec.c"
+},
+{
+"stock": "0xdc3c",
+"sym": "os_sec_hdr",
+"src": "os/sec.c"
+},
+{
+"stock": "0xdfb8",
+"sym": "os_sec_key",
+"src": "os/sec.c"
+},
+{
+"stock": "0x29410",
+"sym": "os_key_get",
+"src": "os/sec.c"
+},
+{
+"stock": "0x2942c",
+"sym": "os_key_get2",
+"src": "os/sec.c"
+},
+{
+"stock": "0x2cb60",
+"sym": "os_sec_frame",
+"src": "os/sec.c"
+},
+{
+"stock": "0x1e34c",
+"sym": "os_rotmat",
+"src": "os/mu_matrix.c"
+},
+{
+"stock": "0x1dd2c",
+"sym": "os_rate_fields",
+"src": "os/mu_matrix.c"
+},
+{
+"stock": "0x1ec90",
+"sym": "os_steer_rot",
+"src": "os/mu_matrix.c"
+},
+{
+"stock": "0x1e650",
+"sym": "os_bf_steer",
+"src": "os/mu_matrix.c"
+},
+{
+"stock": "0x1f000",
+"sym": "os_bf_feedback",
+"src": "os/mu_matrix.c"
+},
+{
+"stock": "0x3e828",
+"sym": "os_visit_stay_turn",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x3ea74",
+"sym": "os_visit_turn",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x7984",
+"sym": "os_reg_table_play",
+"src": "os/irq.c"
+},
+{
+"stock": "0xd4808350",
+"sym": "os_evt_cause",
+"src": "os/irq.c"
+},
+{
+"stock": "0xd4809310",
+"sym": "os_evt_post",
+"src": "os/irq.c"
+},
+{
+"stock": "0x2d22c",
+"sym": "os_host_rx_pulled",
+"src": "os/dma.c"
+},
+{
+"stock": "0x2d388",
+"sym": "os_host_rxdone_sent",
+"src": "os/dma.c"
+},
+{
+"stock": "0xea6c",
+"sym": "os_tab_pick_mode",
+"src": "os/dma.c"
+},
+{
+"stock": "0xe8e8",
+"sym": "os_tab_pick_half",
+"src": "os/dma.c"
+},
+{
+"stock": "0x3ddfc",
+"sym": "os_visit_queued",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0x126c",
+"sym": "os_flag_raise",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0x2251c",
+"sym": "os_dma_irq",
+"src": "os/tx_sched.c"
+},
+{
+"stock": "0xd750",
+"sym": "os_cmd_is_28",
+"src": "os/util.c"
+},
+{
+"stock": "0x35228",
+"sym": "os_host_acnt_ring_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x3ceb8",
+"sym": "os_sta_one_stream",
+"src": "os/mu.c"
+},
+{
+"stock": "0x33f30",
+"sym": "os_ndpa_sent",
+"src": "os/mu.c"
+},
+{
+"stock": "0x361fc",
+"sym": "os_ndpa_rate_mode_set",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd4809d38",
+"sym": "os_mu_groups_clear",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd480a3ac",
+"sym": "os_list_push_head",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd4808450",
+"sym": "os_mu_may_group",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd480a530",
+"sym": "os_list_has",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd480a40c",
+"sym": "os_list_insert",
+"src": "os/mu.c"
+},
+{
+"stock": "0x35664",
+"sym": "os_rate_mode_cmd",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x3edf8",
+"sym": "os_acnt_sent",
+"src": "os/cfg.c"
+},
+{
+"stock": "0x2f8b4",
+"sym": "os_rx_entry_free",
+"src": "os/cmd_reply.c"
+},
+{
+"stock": "0xd4809a50",
+"sym": "os_mu_group_pair",
+"src": "os/mu_pair.c"
+},
+{
+"stock": "0xd480987c",
+"sym": "os_mu_report_sent",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x25568",
+"sym": "os_host_txdone_sent",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x6888",
+"sym": "os_cmd_region_2",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x35a64",
+"sym": "os_power_codes_pull",
+"src": "os/dp_tx.c"
+},
+{
+"stock": "0x2959c",
+"sym": "os_sta_drop",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x359b8",
+"sym": "os_tail_element_cmd",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x3f604",
+"sym": "os_power_codes_apply",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0x21798",
+"sym": "os_timer0_ack",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd4802588",
+"sym": "os_node_idle",
+"src": "os/node.c"
+},
+{
+"stock": "0xd4800414",
+"sym": "os_blk_reset",
+"src": "os/node.c"
+},
+{
+"stock": "0x27e64",
+"sym": "os_txq_kick",
+"src": "os/node.c"
+},
+{
+"stock": "0x28b58",
+"sym": "os_sta_smps_apply",
+"src": "os/node.c"
+},
+{
+"stock": "0xee78",
+"sym": "os_slot_mode",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3e630",
+"sym": "os_visit_spectral_end",
+"src": "os/sta.c"
+},
+{
+"stock": "0x129a0",
+"sym": "os_rate_copy",
+"src": "os/sta.c"
+},
+{
+"stock": "0x2a174",
+"sym": "os_sta_rec",
+"src": "os/sta.c"
+},
+{
+"stock": "0x3b988",
+"sym": "os_load_timer_body",
+"src": "os/rate.c"
+},
+{
+"stock": "0x3ffb8",
+"sym": "os_rate_lists_init",
+"src": "os/sta_hash.c"
+},
+{
+"stock": "0xe060",
+"sym": "os_dma_post_long",
+"src": "os/dma.c"
+},
+{
+"stock": "0x28dd4",
+"sym": "os_iface_queues_empty",
+"src": "os/mu.c"
+},
+{
+"stock": "0xf410",
+"sym": "os_rate_out",
+"src": "os/rate.c"
+},
+{
+"stock": "0x537c",
+"sym": "os_radio_bank_load",
+"src": "os/rate.c"
+},
+{
+"stock": "0xd870",
+"sym": "os_dma_post_short",
+"src": "os/dma.c"
+},
+{
+"stock": "0xa09c",
+"sym": "os_tone_set",
+"src": "os/power.c"
+},
+{
+"stock": "0x24f98",
+"sym": "os_frames_post_batch",
+"src": "os/dp_rx.c"
+},
+{
+"stock": "0xd4808b48",
+"sym": "os_sounding_energy",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd4809d54",
+"sym": "os_mu_group_triples",
+"src": "os/mu_pair.c"
+},
+{
+"stock": "0xeaf8",
+"sym": "os_rate_tab",
+"src": "os/rate.c"
+},
+{
+"stock": "0xae68",
+"sym": "os_tone_start",
+"src": "os/phy.c"
+},
+{
+"stock": "0xd4809050",
+"sym": "os_sounding_scan",
+"src": "os/mu.c"
+},
+{
+"stock": "0x30fb4",
+"sym": "os_tx_sched_pass",
+"src": "os/tx_sched_pass.c"
+},
+{
+"stock": "0xd4808490",
+"sym": "os_mu_report_make",
+"src": "os/mu_pair.c"
+},
+{
+"stock": "0x2d6c8",
+"sym": "os_rx_task",
+"src": "os/rx_task.c"
+},
+{
+"stock": "0x106c4",
+"sym": "os_blk32_get",
+"src": "os/util.c"
+},
+{
+"stock": "0x10c84",
+"sym": "os_blk16_set",
+"src": "os/util.c"
+},
+{
+"stock": "0x10cac",
+"sym": "os_blk16_get",
+"src": "os/util.c"
+},
+{
+"stock": "0x220b8",
+"sym": "os_dp_task",
+"src": "os/dp_task.c"
+},
+{
+"stock": "0xbe5c",
+"sym": "os_temp_track",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0x471c",
+"sym": "os_bss_start",
+"src": "os/beacon.c"
+},
+{
+"stock": "0x5970",
+"sym": "os_stats_tick",
+"src": "os/stats_tick.c"
+},
+{
+"stock": "0x11d60",
+"sym": "os_tables_clear",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0xc26c",
+"sym": "os_temp_period",
+"src": "os/cal_temp.c"
+},
+{
+"stock": "0xd4809330",
+"sym": "os_mu_init",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd48092cc",
+"sym": "os_mu_task",
+"src": "os/mu.c"
+},
+{
+"stock": "0xd4804bc8",
+"sym": "os_ring_task",
+"src": "os/ring.c"
+},
+{
+"stock": "0xd480affc",
+"sym": "os_ptimer_ack",
+"src": "os/ring.c"
+},
+{
+"stock": "0x4500",
+"sym": "os_word4_clear_a",
+"src": "os/ring.c"
+},
+{
+"stock": "0x4510",
+"sym": "os_word4_clear_b",
+"src": "os/ring.c"
+},
+{
+"stock": "0x4520",
+"sym": "os_word8_clear",
+"src": "os/ring.c"
+},
+{
+"stock": "0x1eec",
+"sym": "os_cmd_power_defaults",
+"src": "os/ring.c"
+},
+{
+"stock": "0xd73c",
+"sym": "os_spin",
+"src": "os/ring.c"
+},
+{
+"stock": "0x58d4",
+"sym": "os_cmd_timing",
+"src": "os/radio.c"
+},
+{
+"stock": "0xbe20",
+"sym": "os_reg_table_radio",
+"src": "os/radio.c"
+},
+{
+"stock": "0xeaf0",
+"sym": "os_one",
+"src": "os/ring.c"
+},
+{
+"stock": "0x23c28",
+"sym": "os_tx_desc_post",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x245cc",
+"sym": "os_tx_hdr_fill",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0xd408",
+"sym": "os_radio_gate",
+"src": "os/radio.c"
+},
+{
+"stock": "0x342c0",
+"sym": "os_txcont_done",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x33eb4",
+"sym": "os_ndp_done",
+"src": "os/tx_desc.c"
+},
+{
+"stock": "0x217c4",
+"sym": "os_mac_irq",
+"src": "os/irq.c"
+},
+{
+"stock": "0x219d8",
+"sym": "os_mac_soft",
+"src": "os/irq.c"
+},
+{
+"stock": "0x2b24",
+"sym": "os_irq_dispatch",
+"src": "os/irq.c"
+},
+{
+"stock": "0x3c0f4",
+"sym": "os_tsf_align",
+"src": "os/irq.c"
+},
+{
+"stock": "0x1134",
+"sym": "os_sys_irq",
+"src": "os/irq.c"
+},
+{
+"stock": "0x2cec",
+"sym": "os_periodic_irq",
+"src": "os/irq.c"
+},
+{
+"stock": "0x1490",
+"sym": "os_cmd_task",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x1a20",
+"sym": "os_dbg_access",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x33e68",
+"sym": "os_power_step",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0x216d0",
+"sym": "os_radio_first_start",
+"src": "os/cmd_task.c"
+},
+{
+"stock": "0xc5c",
+"sym": "os_app_define",
+"src": "os/boot.c"
+},
+{
+"stock": "0xd4805538",
+"sym": "os_cmd_spectral_center",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0xd4805bac",
+"sym": "os_spectral_stop",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0x35ba0",
+"sym": "os_sta_width_cmd",
+"src": "os/sta_rows.c"
+},
+{
+"stock": "0xd4805458",
+"sym": "os_spectral_channel_note",
+"src": "os/sta.c"
+},
+{
+"stock": "0x32624",
+"sym": "os_ring_reap",
+"src": "os/ring_reap.c"
+},
+{
+"stock": "0xd4805468",
+"sym": "os_chan_note_freq",
+"src": "os/chan_state.c"
+},
+{
+"stock": "0xd480ad14",
+"sym": "os_udiv64",
+"src": "os/lib.c"
+},
+{
+"stock": "0xd480a5bc",
+"sym": "os_sdiv64",
+"src": "os/lib.c"
+},
+{
+"stock": "0x359f0",
+"sym": "os_cmd_1178",
+"src": "os/lib.c"
+},
+{
+"stock": "0x117fc",
+"sym": "os_phase_sets",
+"src": "os/radio.c"
+},
+{
+"stock": "0x1d410",
+"sym": "os_pins_start",
+"src": "os/radio.c"
+},
+{
+"stock": "0x6800",
+"sym": "os_cmd_region",
+"src": "os/dp_task.c"
+},
+{
+"stock": "0x21d8",
+"sym": "os_flag_clear",
+"src": "os/irq.c"
+},
+{
+"stock": "0x21e8",
+"sym": "os_cmd_byte4",
+"src": "os/dp_task.c"
+},
+{
+"stock": "0x21dfc",
+"sym": "os_post_done_tx",
+"src": "os/dp_task.c"
+},
+{
+"stock": "0x21e24",
+"sym": "os_post_done_rx",
+"src": "os/dp_task.c"
+}
+],
+"place": [
+"os/boot.S",
+"os/boot_c.c",
+"os/tables.c",
+"os/stubs.S",
+"os/bcn_host.c"
+]
+}
+}

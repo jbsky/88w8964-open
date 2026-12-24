@@ -1,0 +1,4 @@
+# named/blobs.tsv - stock blobs that never enter the tree: tools/named.py --inject extracts them from the stock image, sha256 checked.
+# addr	size	sha256	name
+0xD480BCE0	12680	d8ca6bc7f5932d7393b22de8c913edb2923406bb501464b9a15dfe98bb902cee	microcode_d480bce0 (os_blob_load_radio, os/radio.c: u16 length then bytes, written word by word to 0xB00002xx)
+0x5625A	102	ff65b4e47a696d76af31b1c93e0a56af84cc0e8fec628f49574c9356561fe9e2	banner_5625a (os/boot.c reads byte 0: == 'a' sets CORE = 1; a string one may replace: named.py --inject --blob banner_5625a=FILE, NUL-padded)

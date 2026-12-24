@@ -167,6 +167,9 @@
 #define SND_GROUP	0x4B	/* byte: group it shares with another one, 0xFF = none */
 
 /* --- BSS: an interface: an AP, a mesh point or the one we are a client with (BSS_TABLE, 16 of them and one more for our own station) --- */
+enum {
+	CLIENT_BSS = 0x10	/* number in BSS_TABLE of the interface that is a client */
+};
 #define BSS_SIZE	0x40	/* size of the record */
 #define BSS_ADDR	0x00	/* halfword: its address, the first of three halfwords */
 #define BSS_ADDR_1	0x02	/* halfword: the second */

@@ -6,5 +6,6 @@
  *   N = 3: a frame lost for good holds up the ones after it once, 100 ms (os/rx_reorder.c); nothing for a driver to ask for;
  *   N = 4: the host learns the fate of its frames (os/host_txs.h) soon and by an interrupt, and its null frames go out;
  *   N = 5: a unit for a fast VHT client is cut so that the next one is ready behind it (os/block_limits.c); nothing for a driver to ask for;
- *   N = 6: the data of a station still come after its pairwise key was renewed (os/sta_hash.c); nothing for a driver to ask for. */
-#define OS_FW_VERSION 0x0903F006
+ *   N = 6: the data of a station still come after its pairwise key was renewed (os/sta_hash.c); nothing for a driver to ask for;
+ *   N = 7: an interface that is a client hears the frames to a group again, lost since N = 1 (os/rx_task.c); nothing for a driver to ask for. */
+#define OS_FW_VERSION 0x0903F007

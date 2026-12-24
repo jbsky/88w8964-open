@@ -781,6 +781,9 @@ data_group:						/* data to a group, from a station of ours: the AP of an interf
 		/* not in the stock: a mesh neighbour (its BSSID is its own address, TYPE_MESH in os/phy_bringup.c) keeps its station number, the host needs the sender */
 		if (R16(f + RXF_ADDR2_2) != R16(sta + STN_BSSID_2) || R16(f + RXF_ADDR2_1) != R16(sta + STN_BSSID_1) || R16(f + RXF_ADDR2) != R16(sta + STN_BSSID))
 			r = STA_FROM_DS;
+		/* the AP of the interface that is a client has its own address there too, but the host knows it by STA_FROM_DS alone, as in the stock */
+		if (bss == R32(BSS_TABLE) + CLIENT_BSS * BSS_SIZE)
+			r = STA_FROM_DS;
 	}
 	n = w & FC_PROTECTED;
 	if (n != 0)

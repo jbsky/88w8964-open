@@ -25,12 +25,12 @@ this one.  At the other end: Qualcomm QCA9880, MediaTek MT7986, Marvell 88W8887 
 | Renewed keys | group and pairwise, under traffic |
 | Widths | 20 and 40 MHz; 80 and 160 MHz at 5 GHz; 802.11a, b and g only |
 | Rates | block ack, A-MSDU, rate adaptation, up to 4 antennas |
-| For the administrator | scan with the access point up, survey, monitor interface, channel switch announced to the clients (2.4 GHz), rates left to the clients (`iw set bitrates`) |
+| For the administrator | scan with the access point up, survey, monitor interface, channel switch announced to the clients (2.4 GHz) |
 
 It is developed with a fork of `mwlwifi`, the branch
 [`open-firmware`](https://github.com/jbsky/mwlwifi/tree/open-firmware), which some features need:
 hardware encryption of a mesh, beacons made by mac80211, the fate of each frame given back to
-mac80211, U-APSD, `iw set bitrates`.  With the upstream driver, the access point works, a little
+mac80211, U-APSD.  With the upstream driver, the access point works, a little
 slower (see below).
 
 ### Limits
@@ -46,6 +46,11 @@ slower (see below).
   makes no group.
 - **No TDLS**: the driver does not handle a direct link between two clients, opening one cuts the link to
   the access point.  The `wpad` package of OpenWrt is built without it.
+- **`iw set bitrates`**: the firmware takes the rates of a station at any time since 9.3.240.10, but no
+  published driver sends them to this chip yet.
+- **A mesh radio takes up to 18 peers.**  Its clients use the same places: with many of them, it takes fewer.
+- **About one beacon in ten is skipped** at 2.4 GHz while the radio sends at full speed, as with the
+  vendor's firmware.
 - **TKIP** is held to 54 Mbit/s by the 802.11n standard, and deprecated: use CCMP or better.
 - **The RTS threshold** counts for aggregates too, unlike with the vendor's firmware.  But cfg80211 of
   Linux 6.18 before 6.18.67, that of OpenWrt 25.12.6, forgets the one set with `iw`, for every card

@@ -168,6 +168,7 @@ static inline void blk_init(uint32_t b, uint32_t tid)
 	R8(b + RXQ_TID) = tid;
 	R8(b + RXQ_FLAGS) = WINDOW_CHECKS_PN;
 	R16(b + RXQ_START) = 0;
+	R16(b + RXQ_LAST_SEQ) = 0xFFFF;
 	R32(b + RXQ_RECEIVED) = 0;
 	R32(b + RXQ_RECEIVED + 4) = 0;
 	R32(b + RXQ_PNS) = 0;

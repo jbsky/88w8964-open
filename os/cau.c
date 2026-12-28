@@ -172,6 +172,18 @@ uint32_t os_cau_load(void)
 	return 1;
 }
 
+/* step wrap1: wait n us. More than most is a beacon that was due in the past, as when the radio sends none: nothing to wait for. The stock compares two values of
+ * the clock, which goes back to zero every 71 min 35 s: with a beacon due before that and none since, it waited here for as long again, and nothing answered the
+ * host any more */
+static void beacon_wait(uint32_t n, uint32_t most)
+{
+	uint32_t t0 = R32(CLOCK_US);
+
+	if (n <= most)
+		while (R32(CLOCK_US) - t0 < n)
+			;
+}
+
 /* ------------------------------------------------------------------ 0xD4807D98 */
 /* stock 0xD4807D98 (D48 image): no more beacons, until os_beacons_release: REG_BEACON_MAP is kept and cleared, then wait until the slot after the next one has come
  * (2.5 ms more when the next is
@@ -200,8 +212,7 @@ uint32_t os_beacons_hold(void)
 		end = next + ((slot & 0xFFFF) << 10);
 		if (near < 2500)
 			end += 2500;
-		while (R32(CLOCK_US) < end)
-			;
+		beacon_wait(end - R32(CLOCK_US), 2 * ((slot & 0xFFFF) << 10) + 2500);
 		R32(rg + 0x2D0) = kept;
 		R32(BCN_STOPPED) = 1;
 	}

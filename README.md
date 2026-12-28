@@ -4,7 +4,7 @@ An open-source replacement for the closed firmware of the Marvell (now NXP) 88W8
 802.11ac radio, the chip in the Linksys WRT3200ACM and WRT32X.  It is loaded by the Linux
 `mwlwifi` driver in place of `88W8964.bin` and speaks the same host interface.
 
-Release 9.3.240.9.  All the code of the image is built from this tree.  One thing stays the
+Release 9.3.240.10.  All the code of the image is built from this tree.  One thing stays the
 vendor's: the microcode of the radio (12,680 bytes, and its version string), which the build
 reads from the vendor's firmware file and checks by its sha256.  It is not in this repository.
 
@@ -25,13 +25,13 @@ this one.  At the other end: Qualcomm QCA9880, MediaTek MT7986, Marvell 88W8887 
 | Renewed keys | group and pairwise, under traffic |
 | Widths | 20 and 40 MHz; 80 and 160 MHz at 5 GHz; 802.11a, b and g only |
 | Rates | block ack, A-MSDU, rate adaptation, up to 4 antennas |
-| For the administrator | scan with the access point up, survey, monitor interface, channel switch announced to the clients (2.4 GHz) |
+| For the administrator | scan with the access point up, survey, monitor interface, channel switch announced to the clients (2.4 GHz), rates left to the clients (`iw set bitrates`) |
 
 It is developed with a fork of `mwlwifi`, the branch
 [`open-firmware`](https://github.com/jbsky/mwlwifi/tree/open-firmware), which some features need:
 hardware encryption of a mesh, beacons made by mac80211, the fate of each frame given back to
-mac80211, U-APSD.  With the upstream driver,
-the access point works, a little slower (see below).
+mac80211, U-APSD, `iw set bitrates`.  With the upstream driver, the access point works, a little
+slower (see below).
 
 ### Limits
 

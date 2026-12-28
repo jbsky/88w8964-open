@@ -80,6 +80,25 @@ uint32_t os_sta_width_cmd(const uint8_t *p)
 	return sta_apply(s, R16(e + STN_NUMBER));
 }
 
+/* step rates1, not in the stock (host command 0x11F0): the record p + 0xE (PEER, as when the station was declared) says anew what an associated station (address at
+ * p + 8) may be sent: its legacy, HT and VHT rates, its HT and VHT capabilities (40 MHz, short guard interval) and its width.  The host leaves out the rates it does
+ * not want (iw set bitrates), or follows a station that changes its width; the rest of the record stays.  Its rates are worked out again.  0, and nothing done, when
+ * there is no such station or no rate at all. */
+uint32_t os_sta_rates_cmd(const uint8_t *p)
+{
+	const uint32_t want = (uint32_t)(uintptr_t)p + 0xE;
+	uint32_t e = os_hash_find_exact(1, (const uint16_t *)(uintptr_t)(p + 8)), s;
+
+	if (e == 0 || (LE32(want + PEER_RATES) == 0 && LE32(want + PEER_HT_RATES) == 0))
+		return 0;
+	s = STA(R16(e + STN_NUMBER)) + ASSOC_PEER;
+	os_memcpy((uint8_t *)(uintptr_t)s, (const uint8_t *)(uintptr_t)want, PEER_CAPS);
+	os_memcpy((uint8_t *)(uintptr_t)(s + PEER_HT_CAPS), (const uint8_t *)(uintptr_t)(want + PEER_HT_CAPS), 2);
+	os_memcpy((uint8_t *)(uintptr_t)(s + PEER_VHT_RATES), (const uint8_t *)(uintptr_t)(want + PEER_VHT_RATES), PEER_WIDTH + 1 - PEER_VHT_RATES);
+	(void)sta_apply(s, R16(e + STN_NUMBER));
+	return 1;
+}
+
 /* ------------------------------------------------------------------ 0x35D6C */
 /* stock 0x35D6C (called through a pointer): what the station (address at p + 8) takes in one A-MPDU sub-frame: STN_AMSDU_SET gets the byte p + 0xE (0:
  * nothing more). For each of its eight priorities chosen by the map p + 0xF, with a size p + 0x10 that is not 0:

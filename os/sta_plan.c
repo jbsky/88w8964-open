@@ -30,6 +30,12 @@ const uint16_t h28_defaults_44942[9] NAMED(0x44942) = {
 #define MAP_HT_LONG	(RATE_MAPS + 0x1D8)	/* two words, 20 and 40 MHz: the HT MCS given with the long guard interval */
 #define MAP_HT_SHORT	(RATE_MAPS + 0x1E0)	/* those given with the short one too */
 
+/* the VHT capabilities of the station s */
+static inline uint32_t vht_caps(uint32_t s)
+{
+	return (0x3F & ~u32(s + ASSOC_PEER + PEER_VHT_RATES)) != 0 ? u32(s + ASSOC_PEER + PEER_VHT_CAPS) : 0;
+}
+
 static inline uint32_t bfi7(uint32_t w, uint32_t v)
 {
 	return (w & ~(0x7Fu << 8)) | ((v & 0x7F) << 8);
@@ -103,7 +109,7 @@ uint32_t os_rates_plan(uint32_t p, uint32_t m)
 		if (u32(BCN_MODE) >= 4)	/* a whole word, as in the stock: the bytes behind BCN_MODE are not 0 (BCN_ADMISSION), so this is always so */
 			os_memcpy((uint8_t *)&our_ht, (const uint8_t *)(uintptr_t)(elements + BEL_HT_RATES), 4);
 	}
-	vht = u32(sta + ASSOC_PEER + PEER_VHT_CAPS);
+	vht = vht_caps(sta);
 	f = 0xFFFF;
 	if (vht != 0) {
 		f = R8(sta + ASSOC_PEER + PEER_VHT_RATES) | R32(sta + ASSOC_PEER + PEER_VHT_RATES_1) << 8;
@@ -156,6 +162,8 @@ uint32_t os_rates_plan(uint32_t p, uint32_t m)
 		allowed[0] |= t & map40;
 	else
 		allowed[1] = t & map40;
+	if (vht == 0 && (allowed[0] | allowed[1]) == 0)
+		allowed[width != 0] = t;
 	if (R8(RATE_FLOOR_KIND) == 0)
 		floor_kbps = R32(RATE_GOODPUT_LEGACY + 4 * R8(RATE_FLOOR));
 	else
@@ -261,7 +269,7 @@ uint32_t os_rates_plan(uint32_t p, uint32_t m)
 			}
 		}
 	}
-	if ((width == 1 || width == 4 || width == 5) && u32(sta + ASSOC_PEER + PEER_VHT_CAPS) == 0) {
+	if ((width == 1 || width == 4 || width == 5) && vht_caps(sta) == 0) {
 		int b;
 
 		for (b = 23; b >= 0; b--) {
@@ -358,6 +366,8 @@ first:
 short_guard:
 				if (R32(RATE_GUARD) != 3)
 					goto next_width;
+				if (!os_sta_short_gi(idx & 0xFFFF, w1 == 3 ? 5 : w1 == 2 ? 4 : w1))
+					goto next_width;
 				if (!((R32(MAP_VHT_SHORT(r8)) >> i) & 1))
 					goto next_width;
 				r5 = os_rate_enter_new(p, 2, (i | r8 << 4) & 0xFF, w1, 1) & 0xFF;
@@ -406,7 +416,7 @@ next_streams:
 			}
 		}
 	}
-	if (u32(sta + ASSOC_PEER + PEER_VHT_CAPS) != 0) {
+	if (vht_caps(sta) != 0) {
 		for (i = 0; R32(p + RCT_LAST) != 0;) {
 			uint32_t e = p + RCE_SIZE * i, w = R32(e + RCT_RATES + RCE_WORD);
 

@@ -78,6 +78,9 @@ static uint32_t h_1186(uint8_t *q) { return post(AT_STA_AMSDU_CMD, q); }
 static uint32_t h_1187(uint8_t *q) { return post(AT_ATTENUATION_SET, q); }
 static uint32_t h_1191(uint8_t *q) { return post(AT_MU_GROUP_CMD, q); }
 
+/* 0x11F0 SET_STA_RATES, step rates1, not in the stock: the number that the open firmware of the 88W8864 gave it */
+static uint32_t h_11f0(uint8_t *q) { return post((uint32_t)(uintptr_t)os_sta_rates_cmd, q); }
+
 /* 0x1169 LED_CTRL, stock 0x390C8 */
 static uint32_t h_1169(uint8_t *q)
 {

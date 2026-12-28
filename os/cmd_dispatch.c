@@ -21,6 +21,7 @@ uint32_t os_reply_varlen(uint32_t p, uint8_t *q);
 uint32_t os_reply_fail(uint32_t p, uint8_t *q);
 uint32_t os_rpc_call(uint32_t a, uint32_t b);
 uint32_t os_fixed_rate_cmd(const uint8_t *p);
+uint32_t os_sta_rates_cmd(const uint8_t *p);
 uint32_t os_spectral_setup(uint8_t *p);
 uint32_t os_temp_diff(void);
 void os_visit_rings_set(volatile uint32_t *a);
@@ -236,6 +237,7 @@ static hcmd_t hcmd_find(uint32_t code)
 	case 0x119E: return h_119e;
 	case 0x119F: return h_119f;
 	case 0x11A0: return h_11a0;
+	case 0x11F0: return h_11f0;
 	case 0x1200: return h_1200;
 	case 0x1202: return h_1202;
 	case 0x1205: return h_1205;

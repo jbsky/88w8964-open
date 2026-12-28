@@ -9,5 +9,6 @@
  *   N = 6: the data of a station still come after its pairwise key was renewed (os/sta_hash.c); nothing for a driver to ask for;
  *   N = 7: an interface that is a client hears the frames to a group again, lost since N = 1 (os/rx_task.c); nothing for a driver to ask for;
  *   N = 8: GET_HW_SPEC sent again no longer stops the beacons (os/node_slots.c); nothing for a driver to ask for;
- *   N = 9: the first frame of a station is taken even when it had to be sent again (os/phy_bringup.c); nothing for a driver to ask for. */
-#define OS_FW_VERSION 0x0903F009
+ *   N = 9: the first frame of a station is taken even when it had to be sent again (os/phy_bringup.c); nothing for a driver to ask for;
+ *   N = 10: the host can leave out some of the rates of a station, or change its width, at any time (0x11F0, os/sta_rows.c). */
+#define OS_FW_VERSION 0x0903F00A

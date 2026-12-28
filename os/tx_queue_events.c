@@ -406,6 +406,8 @@ void os_rx_poll(void)
 			} else if ((R16(OWN_ADDR_2) & R16(DP_STATE)) == (R16(DP_STATE) & R16(buf + RXF_ADDR1_2)) && R16(OWN_ADDR_1) == R16(buf + RXF_ADDR1_1) &&
 				   (R16(OWN_ADDR) & ~2u) == (R16(buf + RXF_ADDR1) & ~2u)) {
 				last = buf;
+			} else if (os_rx_for_interface(buf)) {
+				last = buf;
 			}
 		}
 		/* the frame's blocks */

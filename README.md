@@ -4,7 +4,7 @@ An open-source replacement for the closed firmware of the Marvell (now NXP) 88W8
 802.11ac radio, the chip in the Linksys WRT3200ACM and WRT32X.  It is loaded by the Linux
 `mwlwifi` driver in place of `88W8964.bin` and speaks the same host interface.
 
-Release 9.3.240.10.  All the code of the image is built from this tree.  One thing stays the
+Release 9.3.240.11.  All the code of the image is built from this tree.  One thing stays the
 vendor's: the microcode of the radio (12,680 bytes, and its version string), which the build
 reads from the vendor's firmware file and checks by its sha256.  It is not in this repository.
 
@@ -16,7 +16,7 @@ this one.  At the other end: Qualcomm QCA9880, MediaTek MT7986, Marvell 88W8887 
 
 | | |
 |---|---|
-| Access point | up to 16 BSS per radio, hidden name, WMM parameters, power save of the clients, U-APSD (2.4 GHz) |
+| Access point | up to 16 BSS per radio, each with any address, hidden name, WMM parameters, power save of the clients, U-APSD (2.4 GHz) |
 | Client | joins another access point, alone or beside its own |
 | 4 addresses (WDS) | access point and client |
 | 802.11s mesh | encrypted by the chip, beside access points |
@@ -49,9 +49,7 @@ slower (see below).
 - **TKIP** is held to 54 Mbit/s by the 802.11n standard, and deprecated: use CCMP or better.
 - **As with the vendor's firmware**: the RTS threshold has no effect on aggregates, and the transmit
   power comes from the calibration data of the router: a setting made with `iw` or LuCI changes
-  nothing.  An interface added while
-  others are in use may stop their reception until they start again: seen now and then with an address
-  of the router's own range, as OpenWrt gives them, always with a foreign one.
+  nothing.
 
 Measured on the test bench (TCP, iperf3, 5 GHz, 80 MHz, a client with 3 streams), with the
 same driver:

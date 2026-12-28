@@ -64,16 +64,18 @@ static void clean_range(uint32_t a, uint32_t n)
 		} while (l < e);
 }
 
+#define OTHER_INTERFACE(f)	os_rx_for_interface(f)
+
 /* the frame f is for us: OWN_ADDR, without its bit 1 and under the mask DP_STATE for the last halfword */
 static int dst_is_us(uint32_t f)
 {
 	uint32_t a = R16(OWN_ADDR_2), b = R16(DP_STATE), c = R16(f + RXF_ADDR1_2);
 
 	if ((a & b) != (b & c))
-		return 0;
+		return OTHER_INTERFACE(f);
 	if (R16(OWN_ADDR_1) != R16(f + RXF_ADDR1_1))
-		return 0;
-	return (R16(OWN_ADDR) & ~2u) == (R16(f + RXF_ADDR1) & ~2u);
+		return OTHER_INTERFACE(f);
+	return (R16(OWN_ADDR) & ~2u) == (R16(f + RXF_ADDR1) & ~2u) || OTHER_INTERFACE(f);
 }
 
 /* the frame f is for the interface bss */
@@ -84,6 +86,19 @@ static int bssid_eq(uint32_t f, uint32_t bss)
 	if (R16(f + RXF_ADDR1_1) != R16(bss + BSS_ADDR_1))
 		return 0;
 	return R16(f + RXF_ADDR1) == R16(bss + BSS_ADDR);
+}
+
+/* step addr1, not in the stock: the frame f is for one of our interfaces, 0 to 15 an access point or a mesh, 16 a client. The stock only knows OWN_ADDR, the address of the
+ * one that started last, and its 15 neighbours: an interface with another address was deaf, or made all the others so; one that starts before the host gave its address
+ * (the driver did that at each new one) too. */
+int os_rx_for_interface(uint32_t f)
+{
+	uint32_t a = R16(f + RXF_ADDR1), b = R16(f + RXF_ADDR1_1), c = R16(f + RXF_ADDR1_2), bss = R32(BSS_TABLE), end = bss + 17 * BSS_SIZE;
+
+	for (; bss < end; bss += BSS_SIZE)
+		if (R16(bss + BSS_ADDR_2) == c && R16(bss + BSS_ADDR_1) == b && R16(bss + BSS_ADDR) == a)
+			return 1;
+	return 0;
 }
 
 /* the time on the air of the PPDU of f, us: 11b: its preamble (96 or 192) and the length, which is a time; greenfield: 1000; otherwise 20 and 4 for each symbol, counted with

@@ -169,6 +169,7 @@ uint32_t os_tab2_get_b(uint32_t a, uint32_t b, uint8_t *d, uint32_t n, uint32_t 
 uint32_t os_tab2_get_pair(uint32_t a, uint32_t b, uint8_t *d, uint8_t *f, uint32_t n, uint32_t e);
 uint32_t os_tab4_get(uint32_t a, uint32_t b, uint8_t *d, uint32_t n);
 uint32_t os_rx_quota_set(uint32_t n, const uint8_t *p);
+int os_rx_for_interface(uint32_t f);	/* step addr1 */
 uint32_t os_queues_enabled_set(uint32_t a);
 uint32_t os_rx_stamp_set(uint32_t a, uint32_t b);
 uint32_t os_bank_rmw(uint32_t a, uint32_t b, uint32_t c);

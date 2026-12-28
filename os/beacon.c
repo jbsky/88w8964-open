@@ -30,6 +30,23 @@ static inline uint32_t put_ie(uint32_t d, uint32_t s)
 	return R8(s + IE_BYTES) + 2;
 }
 
+/* step erp1: the element ERP, then the rates that do not fit in the first element; returns what follows them. The host gives its own ERP among the elements of
+ * the makers (n bytes at m), with the right value: then ours stays out. The stock puts its own all the same, and loses it when no rates follow */
+static uint32_t put_erp(uint32_t p, uint32_t m, uint32_t n)
+{
+	uint32_t i = 0;
+
+	while (i + 2 <= n && R8(m + i + IE_ID) != 0x2A)
+		i += R8(m + i + IE_BYTES) + 2;
+	if (i + 2 > n) {
+		R8(p + IE_ID) = 0x2A;
+		R8(p + IE_BYTES) = 1;
+		R8(p + IE_BODY) = R8(BCN_ERP);
+		p += 3;
+	}
+	return p + put_ie(p, BCN_RATES_MORE);
+}
+
 /* the options of the beacon desc: 0x08000000 alone, written as the stock does, field by field */
 static inline void beacon_options(uint32_t desc)
 {
@@ -149,14 +166,7 @@ void os_beacon_build(uint32_t n, uint32_t b)
 				p += put_ie(p, BCN_POWER_LESS);
 		}
 		if (R32(CUR_BAND) == 0 && R8(BCN_MODE) != 1) {
-			R8(p + IE_ID) = 0x2A;
-			R8(p + IE_BYTES) = 1;
-			R8(p + IE_BODY) = R8(BCN_ERP);
-			mv(p + 3, BCN_RATES_MORE, 10);
-			size = R8(BCN_RATES_MORE + IE_BYTES);
-			if (size != 0)
-				size += 5;
-			p += size;
+			p = put_erp(p, own + BEL_MAKER, R8(own + BEL_MAKER_BYTES));
 		}
 		if (R8(b + APB_RSN) == 0x30) {
 			R8(f + HDR_SIZE + PRB_CAPABILITY) = R8(f + HDR_SIZE + PRB_CAPABILITY) | 0x10;
@@ -307,14 +317,7 @@ uint32_t os_probe_resp_build(uint32_t n, uint32_t b, uint32_t f)
 			p += put_ie(p, BCN_POWER_LESS);
 	}
 	if (R32(CUR_BAND) == 0 && R8(BCN_MODE) != 1) {
-		R8(p + IE_ID) = 0x2A;
-		R8(p + IE_BYTES) = 1;
-		R8(p + IE_BODY) = R8(BCN_ERP);
-		mv(p + 3, BCN_RATES_MORE, 10);
-		t = R8(BCN_RATES_MORE + IE_BYTES);
-		if (t != 0)
-			t += 5;
-		p += t;
+		p = put_erp(p, own + BEL_MAKER, R8(own + BEL_MAKER_BYTES));
 	}
 	if (R8(b + APB_RSN) == 0x30) {
 		R8(f + HDR_SIZE + PRB_CAPABILITY) |= 0x10;

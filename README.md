@@ -44,11 +44,12 @@ the access point works, a little slower (see below).
 - **MU-MIMO works, and is not used.**  With two clients that decode it: 0 to 9 % more with one stream
   each, 13 % less with two and one, and the firmware refuses a group of clients with more.  The driver
   makes no group.
-- **TDLS was not tried**: the `wpad` package of OpenWrt that the bench runs is built without it.
+- **No TDLS**: the driver does not handle a direct link between two clients, opening one cuts the link to
+  the access point.  The `wpad` package of OpenWrt is built without it.
 - **TKIP** is held to 54 Mbit/s by the 802.11n standard, and deprecated: use CCMP or better.
-- **As with the vendor's firmware**: the RTS threshold has no effect on aggregates, the 5 GHz radio does
-  not work with a single antenna, and the transmit power comes from the calibration data of the
-  router: a setting made with `iw` or LuCI changes nothing.  An interface added while
+- **As with the vendor's firmware**: the RTS threshold has no effect on aggregates, and the transmit
+  power comes from the calibration data of the router: a setting made with `iw` or LuCI changes
+  nothing.  An interface added while
   others are in use may stop their reception until they start again: seen now and then with an address
   of the router's own range, as OpenWrt gives them, always with a foreign one.
 

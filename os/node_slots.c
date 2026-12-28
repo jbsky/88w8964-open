@@ -291,6 +291,8 @@ uint32_t os_beacon_memory_get(void)
 {
 	uint32_t a, r;
 
+	if (R32(BCN_SLOTS_LOW) != 0)	/* written last, when nothing was missing */
+		return MAC_REGS;
 	R32(BCN_SLOTS) = os_alloc_pool1(16 * BCN_SLOT_SIZE, 0);
 	R32(BCN_NOT_USED) = os_alloc_pool1(0xFB0, 0);
 	R32(BCN_TIMS) = os_alloc_pool1(16 * TIM_SIZE, 0);

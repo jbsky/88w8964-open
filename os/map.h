@@ -404,7 +404,7 @@
 #define BF_TYPE	(DEV_STATE + 0x178)	/* word, SET_BFTYPE of the host */
 #define TEST_MODE	(DEV_STATE + 0x1F0)	/* word, host command 0x1163, 0 to 3 */
 #define CDD_MODE	(DEV_STATE + 0x20D)	/* byte, SET_CDD of the host */
-#define RTS_THRESHOLD	(PWR_STATE + 0x18)	/* word, RTS_THSD of the host */
+#define RTS_THRESHOLD	(PWR_STATE + 0x18)	/* word, RTS_THSD of the host, 2347 at the start */
 #define RADIO_RUNNING	(PWR_STATE + 0x28)	/* word */
 #define FULL_RATE_LIMIT	(PWR_STATE + 0x40)	/* word: limit of a full rate set */
 #define CFG_CHANNEL	(RADIO_CFG + 0x5C)	/* halfword: the channel the radio is set to */

@@ -301,7 +301,9 @@ static uint32_t tx_rate_record(struct tx *t, uint32_t *w, uint32_t rec)
 		goto table;
 	r8 = R32(RTS_RATE);
 	/* the burst fits the limits of the fast record (fragment count and air time) */
-	in_window = !(t->nfrag == 1 && R16(g8 + 0x1A) < t->airtime) && R16(g8 + 0x1C) >= t->dur;
+	/* step rts1: the threshold counts for the units of several frames too, the stock looks at a frame alone only. 2347, the value of the start and the "never" of
+	 * the first standards, and 0xFFFF ask for none */
+	in_window = !((t->nfrag == 1 || (R32(RTS_THRESHOLD) != 2347 && R32(RTS_THRESHOLD) != 0xFFFF)) && R16(g8 + 0x1A) < t->airtime) && R16(g8 + 0x1C) >= t->dur;
 	if (r8 != 0 && lr < 0x60) {
 		if (t->ctl & 0x30)
 			r8 += 8 * RTE_SIZE;		/* the same at 40 MHz */

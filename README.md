@@ -12,7 +12,7 @@ reads from the vendor's firmware file and checks by its sha256.  It is not in th
 
 Every line below was tried on a WRT3200ACM (OpenWrt 25.12, `mwlwifi`), on both bands unless it says
 otherwise, and compared with the vendor's firmware: nothing that works with the vendor's fails with
-this one.  At the other end: Qualcomm QCA9880, MediaTek MT7986, Marvell 88W8887 and Ralink RT5370.
+this one.  At the other end: Qualcomm QCA9984, MediaTek MT7986, Marvell 88W8887 and Ralink RT5370.
 
 | | |
 |---|---|
@@ -35,7 +35,10 @@ slower (see below).
 
 ### Limits
 
-- **It was tested on a bench**, with one router and a handful of clients, not in many homes.
+- **It was tested on a bench**, with one router and a handful of clients, not in many homes.  9.3.240.14
+  also had a short trial on a second WRT3200ACM.
+- **WPA and WPA2 at once, with TKIP and CCMP** (`psk-mixed+tkip+ccmp` in OpenWrt): nobody can join, with
+  the vendor's firmware either.  The fault is in the driver.  Choose WPA2 or WPA3.
 - **Radar detection is proven in part.**  Pulses of the European tables, written where the chip notes
   the ones it receives, are recognised, and the access point leaves the channel; several minutes of
   full traffic on a radar channel gave no false alarm.  The bench has no radar: that the antenna
@@ -54,22 +57,24 @@ slower (see below).
 - **TKIP** is held to 54 Mbit/s by the 802.11n standard, and deprecated: use CCMP or better.
 - **The RTS threshold** counts for aggregates too, unlike with the vendor's firmware.  But cfg80211 of
   Linux 6.18 before 6.18.67, that of OpenWrt 25.12.6, forgets the one set with `iw`, for every card
-  with one radio.
+  with one radio.  OpenWrt 25.12.7 has 6.18.67.
 - **As with the vendor's firmware**: the transmit power comes from the calibration data of the router,
   a setting made with `iw` or LuCI changes nothing.
 
-Measured on the test bench (TCP, iperf3, 5 GHz, 80 MHz, a client with 3 streams), with the
-same driver:
+Measured on the test bench: TCP, iperf3 on the router itself, 5 GHz, 80 MHz, one client, a Qualcomm
+QCA9984 with 3 streams.  9.3.240.15 against the vendor's 9.3.2.12, both with the driver of
+[kaloz/mwlwifi#440](https://github.com/kaloz/mwlwifi/pull/440), 1 January 2027, two runs each:
 
 | | open firmware | vendor's firmware |
 |---|---|---|
-| to the client, 4 connections | 816 to 824 Mbit/s | 668 to 688 Mbit/s |
-| to the client, 1 connection | 755 to 769 Mbit/s | 505 to 517 Mbit/s |
-| from the client | 840 to 861 Mbit/s | 845 to 847 Mbit/s |
-| ping to the client, meanwhile | 7 to 8 ms | 12 to 13 ms |
+| to the client, 4 connections | 704 to 721 Mbit/s | 608 to 621 Mbit/s |
+| to the client, 1 connection | 626 to 666 Mbit/s | 473 to 474 Mbit/s |
+| from the client, 1 connection | 819 to 830 Mbit/s | 807 to 838 Mbit/s |
+| ping to the client, 4 connections to it | 9 ms | 16 ms |
 
-With the upstream driver, to the same client: 733 to 769 Mbit/s with 4 connections and
-545 Mbit/s with one, against 683 and 455 Mbit/s for the vendor's firmware.
+On 23 December 2026, before 9.3.240.6, with the same client and a driver that #440 has replaced: 816 to
+824 Mbit/s with 4 connections and 755 to 769 with one, against 668 to 688 and 505 to 517 for the vendor's
+firmware.  What the driver has to do with the difference is being looked into.
 
 ## Build
 

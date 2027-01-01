@@ -14,5 +14,6 @@
  *   N = 11: each interface is heard at its own address (os/rx_task.c); nothing for a driver to ask for;
  *   N = 12: the RTS threshold of the host counts for the aggregates too (os/tx_build.c); nothing for a driver to ask for;
  *   N = 13: the frames built here announce the ERP element once, that of the host if it gives one (os/beacon.c); nothing for a driver to ask for;
- *   N = 14: a change of channel no longer hangs after the clock went back to zero (os/cau.c); nothing for a driver to ask for. */
-#define OS_FW_VERSION 0x0903F00E
+ *   N = 14: a change of channel no longer hangs after the clock went back to zero (os/cau.c); nothing for a driver to ask for;
+ *   N = 15: a unit without an answer counts as lost for its rate (os/rate_node.c), and a lone frame no longer waits for others (os/tx_sched_pass.c); nothing for a driver to ask for. */
+#define OS_FW_VERSION 0x0903F00F

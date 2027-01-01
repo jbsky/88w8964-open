@@ -14,6 +14,28 @@ uint32_t os_desc_post(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e
 
 #define ROM_UDIV(n, d) (STOCK(ROM_DIVIDE, uint32_t (*)(uint32_t, uint32_t))((n), (d)))
 
+/* step sil1, not in the stock, which forgets a unit without an answer as soon as the next one gets one: a rate too fast for the station, each unit sent again at a slower one, looked
+ * perfect.  The units since the last verdict, those without an answer and
+ * the MPDUs of these that the stock did not count are kept in RCT_SILENCE.  Returns the failures of the unit for the stock. */
+static uint32_t silence_count(uint32_t rec, uint32_t tries, uint32_t fails, uint32_t counted)
+{
+	uint32_t w = R32(rec + RCT_SILENCE);
+
+	if (SILENCE_UNITS(w) < 0xFF) {
+		w += 1u << 24;
+		if (fails == NOTE_SILENT)
+			w += 1u << 16 | (counted ? 0 : tries);
+		R32(rec + RCT_SILENCE) = w;
+	}
+	return fails == NOTE_SILENT ? 0 : fails;
+}
+
+/* two units without an answer, and one in four: too often for a collision */
+static uint32_t silence_often(uint32_t w)
+{
+	return SILENCE_LOST_UNITS(w) >= 2 && 4 * SILENCE_LOST_UNITS(w) >= SILENCE_UNITS(w);
+}
+
 /* stock 0x435F4 (station a, its report n (NOTE), k = 0 the units sent to it alone, else those of its MU group): what a unit brought goes to the record of its
  * rate (RCT). No MPDU: nothing.
  * The MPDUs and those that failed are added up; once RCT_SILENT is above RATE_SILENT_MAX all of them count as failed. In a group, more than 3 silent units
@@ -61,6 +83,8 @@ void os_rate_node(uint32_t a, uint32_t n, uint32_t k)
 		R8(MU_GROUPS + MUG_SIZE * R8(sta + STN_GROUP_ID) - MUG_SIZE + MUG_NEW_RATE) = 1;
 	lvl = R32(rec + RCT_SILENT);
 	thr = R8(RATE_SILENT_MAX + k);
+	if (k == 0)
+		fails = silence_count(rec, tries, fails, lvl > thr);
 	R32(rec + RCT_FAILED) += lvl > thr ? tries : fails;
 	q = ROM_UDIV(fails * 100, tries);
 	h = R16(r + RCE_WORD);
@@ -534,9 +558,13 @@ uint32_t os_list_push_first(uint32_t l, uint32_t n)
 uint32_t os_rate_verdict(uint32_t p, uint32_t out, uint32_t k)
 {
 	uint32_t f, t, s, q, b, i, h, m = 0, T, U, v, w;
+	uint32_t silence;
 
 	s = R8(p + RCT_SESSIONS);
 	f = R32(p + RCT_FAILED);
+	silence = R8(p + RCT_MU) == 0 && silence_often(R32(p + RCT_SILENCE));
+	if (silence)
+		f += SILENCE_MPDUS(R32(p + RCT_SILENCE));
 	t = R32(p + RCT_TRIES);
 	if (s != 0) {
 		s = R32(p + RCT_TRIES_OUT);
@@ -571,6 +599,8 @@ uint32_t os_rate_verdict(uint32_t p, uint32_t out, uint32_t k)
 		if (((h >> 4) & 3) == 3 && ((h >> 8) & 0xF) >= 8 && ((h >> 12) & 7) == 2)
 			m = 1;
 	}
+	if (silence)
+		return 0;	/* one unit in four is all lost, too few for the limits below: is the rate under this one better? */
 	T = RATE_ENOUGH + 12 * m;
 	U = RATE_BAD + 12 * m;
 	if (R32(T) <= t) {

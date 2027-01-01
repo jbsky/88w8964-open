@@ -359,6 +359,21 @@ static void sec_wheel2(void)
 	} while (--c >= 0);
 }
 
+#define TX_QUIET_US	5000
+
+/* notes the last frame of the queue n.  When the first one it holds ended a silence, it counts as having waited already: a lone frame, a ping, has nothing to gain from
+ * the wait of due_time() for more.  Its time is changed, not only this pass, so that the queue still may send when its level is worked out again before the unit is made */
+static void end_silence(uint32_t n)
+{
+	uint32_t seen = R32(n + TXQ_SEEN), first = R32(n + TXQ_FIRST);
+
+	if (first == 0)
+		return;
+	R32(n + TXQ_SEEN) = R32(R32(n + TXQ_LAST) + CELL_TIME);
+	if ((int32_t)(R32(first + CELL_TIME) - seen) >= TX_QUIET_US)
+		R32(first + CELL_TIME) -= R32(TX_WAIT_FIRST);
+}
+
 /* Section 6 (0x31698): works out how many units a queue can make (TXQ_LEVEL), for those of TX_LEVEL_LIST.  r1 = the frames of a full unit, as many as TXQ_AMPDU_MAX slots
  * take; bl = its size, from the length of an A-MPDU, the slots and the time on the air (TX_DURATION_MAX) at the rate of the station.  Less than that: level 0, and the
  * queue waits in the wheel of section 5; one unit: 1; two or more: 2.  A queue with more slots posted than its units take also joins the ones that can give slots back. */
@@ -389,6 +404,7 @@ static void sec_levels(void)
 			os_sta_level_set(n, 0);
 			continue;
 		}
+		end_silence(n);
 		r0 = R32(n + TXQ_AMPDU_BYTES);
 		h42 = R16(n + TXQ_MPDU_BYTES);
 		kind = R8(n + TXQ_AMSDU_MAX);

@@ -5,6 +5,8 @@
 #include "firmware.h"
 #include "../named/named.h"
 
+#define RETRY_BIT 0x800
+
 /* constants of the original firmware that this file alone reads, kept at their address: tools/named.py writes them there, tools/os.ld keeps them out of
  * the linked code, which reads them by address */
 /* 0x2880C, 16 B: name given by os_tx_reset */
@@ -311,7 +313,7 @@ static void release_packet(uint32_t r, uint32_t k, uint32_t unit)
 		if (R8(k + SLOT_STATE) < 2) {
 			R8(k + SLOT_STATE) = 2;
 			x = R32(R32(k + SLOT_BUFFER) + TXB_FRAME);
-			R16(x + HDR_CONTROL) = R16(x + HDR_CONTROL) | 0x800;
+			R16(x + HDR_CONTROL) = R16(x + HDR_CONTROL) | RETRY_BIT;
 		}
 		R16(unit + TXQ_AIR_FLAGS) = R16(unit + TXQ_AIR_FLAGS) | 0x10;
 	}

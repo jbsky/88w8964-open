@@ -5,6 +5,8 @@
 #include "firmware.h"
 #include "host_txs.h"
 
+#define RETRY_BIT 0x800
+
 uint32_t os_acnt_alloc(uint32_t n);
 void os_ring_reap(uint32_t p);
 uint64_t os_lsl64(uint32_t lo, uint32_t hi, uint32_t n);
@@ -142,8 +144,10 @@ void os_unit_answered(uint32_t f, uint32_t miss)
 		} else {
 			R32(rec + RCT_SILENT) = R32(rec + RCT_SILENT) + 1;
 			owner = R32(q + TXQ_NOTE);
-			if (owner != 0)
+			if (owner != 0) {
 				count = R8(owner + NOTE_MPDUS);
+				R8(owner + NOTE_FAILED) = NOTE_SILENT;
+			}
 		}
 	}
 
@@ -271,7 +275,7 @@ void os_txq_events(uint32_t arg)
 		if (R8(ev + MACD_RESULT + 1) != 0) {
 			if (R8(req + SLOT_STATE) < 2) {
 				a = R32(R32(req + SLOT_BUFFER) + TXB_FRAME);
-				fl = R16(a + HDR_CONTROL) | FC_RETRY;
+				fl = R16(a + HDR_CONTROL) | RETRY_BIT;
 				R8(req + SLOT_STATE) = 2;
 				R16(a + HDR_CONTROL) = fl;
 			}

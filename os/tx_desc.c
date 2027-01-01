@@ -4,6 +4,8 @@
 #include "firmware.h"
 #include "../named/named.h"
 
+#define RETRY_BIT 0x800
+
 /* ---- the header of a frame that came without one */
 
 /* stock 0x24004 (d = the slot): the 802.11 header of the frame and the one of its cipher are written in the packet memory (TXB_CLEAR; TXB_FRAME for a key
@@ -48,7 +50,7 @@ uint32_t os_tx_desc(uint32_t d)
 	r4 = R8(b + STN_QOS) ? 0x80 : 0;
 	r4 += (uint32_t)R8(b + STN_TX_DS) << 8;
 	if (R8(d + SLOT_STATE) == 2)
-		r4 += 0x800;
+		r4 += RETRY_BIT;
 	if (ip != 0)
 		r4 += 0x4000;
 	R16(q + HDR_CONTROL) = (r4 + 8) & 0xFFFF;
@@ -352,7 +354,7 @@ void os_tx_hdr_fill(uint32_t u)
 	uint32_t w = R16(h + HDR_CONTROL) & ~0x3C00u, k = 0, id, p, b;
 
 	if (again == 2)
-		w |= 0x800;
+		w |= RETRY_BIT;
 	R16(h + HDR_CONTROL) = w;
 	if (!(w & 0x4000) || R32(STA_ROWS) + 0x14351A0 == txq) {
 		R8(u + SLOT_KEY) = 0xFF;

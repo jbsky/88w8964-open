@@ -72,12 +72,14 @@ QCA9984 with 3 streams.  9.3.240.15 against the vendor's 9.3.2.12, both with the
 | from the client, 1 connection | 819 to 830 Mbit/s | 807 to 838 Mbit/s |
 | ping to the client, 4 connections to it | 9 ms | 16 ms |
 
-The figures given here before, 816 to 824 Mbit/s with 4 connections and 755 to 769 with one, were the best
-of 23 December 2026: that day the same firmware and driver went from 743 to 843 with 4 connections.  Tried
-again on 1 January, in turn with 9.3.240.15 and the driver of #440, they are no faster: 721 to 794 Mbit/s
-against 756 to 788.  What changes from one day to the next is the link, which holds MCS 9 or only MCS 8.
-Once, for a whole association, nothing faster than MCS 7 went through: 474 to 574 Mbit/s.  The cause is not
-known.
+The table gives two runs each. Over 35 runs of 9.3.240.15 the same day, the throughput to the client went
+from 702 to 794 Mbit/s with 4 connections, median 755, and from 626 to 748 with one, median 708.
+
+The figures given here before, 816 to 824 Mbit/s with 4 connections and 755 to 769 with one, were taken
+on 23 December 2026 and left out the start of each transfer. Measured that way, with 4 connections, the
+firmware and driver of that day gave a median of 819 Mbit/s on 23 December (34 complete runs, 775 to 845)
+and 796 on the evening of 1 January (10 runs, 775 to 823). With the driver of #440 instead: 800. The
+cause of the small difference between the two days is not known.
 
 ## Build
 

@@ -1,6 +1,7 @@
 /* rate_node.c - rate adaptation, station by station */
 #include "map.h"
 #include "records.h"
+#include "rules.h"
 #include "firmware.h"
 #include "rate_record.h"
 #include "../named/named.h"
@@ -14,6 +15,7 @@ uint32_t os_desc_post(uint32_t a, uint32_t b, uint32_t c, uint32_t d, uint32_t e
 
 #define ROM_UDIV(n, d) (STOCK(ROM_DIVIDE, uint32_t (*)(uint32_t, uint32_t))((n), (d)))
 
+
 /* step sil1, not in the stock, which forgets a unit without an answer as soon as the next one gets one: a rate too fast for the station, each unit sent again at a slower one, looked
  * perfect.  The units since the last verdict, those without an answer and
  * the MPDUs of these that the stock did not count are kept in RCT_SILENCE.  Returns the failures of the unit for the stock. */
@@ -21,6 +23,8 @@ static uint32_t silence_count(uint32_t rec, uint32_t tries, uint32_t fails, uint
 {
 	uint32_t w = R32(rec + RCT_SILENCE);
 
+	if (SILENCE_UNITS(w) >= 32 && RULE_ON(RULE_SIL2))	/* the last units only: half of the older ones */
+		w = (w >> 1 & 0x7F7F0000) | SILENCE_MPDUS(w);
 	if (SILENCE_UNITS(w) < 0xFF) {
 		w += 1u << 24;
 		if (fails == NOTE_SILENT)
@@ -30,11 +34,15 @@ static uint32_t silence_count(uint32_t rec, uint32_t tries, uint32_t fails, uint
 	return fails == NOTE_SILENT ? 0 : fails;
 }
 
-/* two units without an answer, and one in four: too often for a collision */
-static uint32_t silence_often(uint32_t w)
+/* `least` units without an answer, and one in four: too often for a collision */
+static uint32_t silence_often(uint32_t w, uint32_t least)
 {
-	return SILENCE_LOST_UNITS(w) >= 2 && 4 * SILENCE_LOST_UNITS(w) >= SILENCE_UNITS(w);
+	return SILENCE_LOST_UNITS(w) >= least && 4 * SILENCE_LOST_UNITS(w) >= SILENCE_UNITS(w);
 }
+
+/* step sil2: a rate in use needs four, counted on through its good verdicts: these come every 13 ms, and two units lost in such a short time are often one collision, or the
+ * station away for 4 ms.  A rate on trial still needs two. */
+#define SILENCE_LEAST(trial)	((trial) || !RULE_ON(RULE_SIL2) ? 2 : 4)
 
 /* stock 0x435F4 (station a, its report n (NOTE), k = 0 the units sent to it alone, else those of its MU group): what a unit brought goes to the record of its
  * rate (RCT). No MPDU: nothing.
@@ -255,6 +263,7 @@ static uint32_t rate_cost(uint32_t w, uint32_t fail)
  * - A trial (1 below, 2 above): the rate that brings the most is kept (rate_cost); if none got anything through, the one below. The one on trial is taken, or
  *   the one in use stays, for the time that its line of RATE_WAITS says: 0 ordinary, 1 a rate of hi_mcs, 2 and 3 a group of two and three. When the one below
  *   lost, the one above is tried too before that, but not in a group, nor when the rate is one of hi_mcs.
+ *   Step climb1: on the line 0, the first four trials that a station loses are followed by a shorter time (RCT_LOST_TRIALS).
  * - In a group: a station left out of its group for a rate too low (STN_GROUP_LOW above RATE_MU_LOW_MAX) for RATE_MU_LOW_MS gets the rate RCT_MU_INDEX to
  *   come back, if the rate it uses alone is as good.
  * Returns 1 when a trial goes on. */
@@ -262,6 +271,7 @@ uint32_t os_rate_step(uint32_t p)
 {
 	volatile uint32_t out;
 	uint32_t e34, s, r0, r5 = 0, r7 = 0, b, v, c0, c1, e, h, x, t;
+	uint32_t silence;
 
 	e34 = R32(STA(R32(p + RCT_STATION)) + ASSOC_STA);
 	s = R32(p + RCT_STATE);
@@ -278,8 +288,11 @@ uint32_t os_rate_step(uint32_t p)
 		v = os_rate_verdict(p, (uint32_t)(uintptr_t)&out, 0);
 		if (v == 2)
 			goto end;
+		silence = R32(p + RCT_SILENCE) & 0xFFFF0000;	/* the units; their MPDUs go with RCT_TRIES */
 		rate_counts_clear(p);
 		if (v != 0) {
+			if (RULE_ON(RULE_SIL2))
+				R32(p + RCT_SILENCE) = silence;		/* a trial clears it */
 			if (R32(p + RCT_INDEX) == R32(p + RCT_LAST))
 				goto end;
 			if (R32(p + RCT_RATE_MS) < R32(p + RCT_WAIT_MS))
@@ -376,6 +389,12 @@ keep:
 		R32(p + RCT_STATE) = 0;
 		os_rate_trial_begin((uint32_t *)(uintptr_t)p, R32(p + RCT_INDEX));
 		R32(p + RCT_WAIT_MS) = R32(RATE_WAITS + 12 * r5 + 8);
+		/* the first trials of a station are judged on few frames: one that is lost is made again after 100 ms, then 200, 400 and 800; a second each time after that, as the stock */
+		x = R32(p + RCT_LOST_TRIALS);
+		if (r5 == 0 && x < 4 && RULE_ON(RULE_CLIMB1)) {
+			R32(p + RCT_WAIT_MS) = R32(RATE_WAITS + 4) << x;
+			R32(p + RCT_LOST_TRIALS) = x + 1;
+		}
 		goto over;
 	}
 	if (r0 == 1) {
@@ -562,7 +581,7 @@ uint32_t os_rate_verdict(uint32_t p, uint32_t out, uint32_t k)
 
 	s = R8(p + RCT_SESSIONS);
 	f = R32(p + RCT_FAILED);
-	silence = R8(p + RCT_MU) == 0 && silence_often(R32(p + RCT_SILENCE));
+	silence = R8(p + RCT_MU) == 0 && silence_often(R32(p + RCT_SILENCE), SILENCE_LEAST(k));
 	if (silence)
 		f += SILENCE_MPDUS(R32(p + RCT_SILENCE));
 	t = R32(p + RCT_TRIES);
@@ -575,6 +594,11 @@ uint32_t os_rate_verdict(uint32_t p, uint32_t out, uint32_t k)
 	if (t == 0)
 		return 2;
 	q = ROM_UDIV(f * 100, t);
+	if (silence && RULE_ON(RULE_SIL2)) {	/* the units lost before the last good verdict count too */
+		s = ROM_UDIV(SILENCE_LOST_UNITS(R32(p + RCT_SILENCE)) * 100, SILENCE_UNITS(R32(p + RCT_SILENCE)));
+		if (q < s)
+			q = s;
+	}
 	R32(out) = q;
 	if (q > 100)
 		q = 100;

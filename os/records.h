@@ -65,6 +65,7 @@
 #define TXQ_MODE	0x93	/* byte: bit 0 = give up all when the tries are spent, bit 2 = delivered on a trigger (U-APSD), bit 3 = frames of a group */
 #define TXQ_MORE	0x94	/* byte: units that follow in the same service period */
 #define TXQ_SEEN	0x98	/* word: clock when its last frame came in, OS_QUIET_FIRST only; free in the stock */
+#define TXQ_HELD	0x9C	/* word: most words of 4 bytes that it held of late, OS_AGG_VARY only; free in the stock */
 #define TXQ_SLOTS	0xA0	/* record: the 128 slots of 64 bytes */
 #define TXQ_SLOT(q, i)	((q) + (((i) & 0x7F) << 6) + TXQ_SLOTS)	/* the slot of index i */
 
@@ -870,7 +871,6 @@ enum {				/* RXQ_FLAGS */
 #define NOTE_TRIES	0x18	/* byte: tries of its first slot that failed before */
 #define NOTE_MPDUS	0x19	/* byte: its MPDUs */
 #define NOTE_FAILED	0x1A	/* byte: those that were not acknowledged */
-#define NOTE_SILENT	0xFF	/* in NOTE_FAILED, step sil1: no answer came, all are lost (64 MPDUs at most: no other count is that high) */
 #define NOTE_RSSI	0x1B	/* byte: signal of the answer, signed, dBm; 0x80 = none came */
 #define NOTE_MU		0x1C	/* byte: 1 = it was part of a MU transmission */
 #define NOTE_MU_MPDUS	0x1D	/* byte: NOTE_MPDUS for the rate of the station in its group */
@@ -940,11 +940,9 @@ enum {				/* RXQ_FLAGS */
 #define RCT_TRIES	0x08	/* word: MPDUs sent since the last verdict */
 #define RCT_FAILED	0x0C	/* word: those that were not acknowledged */
 #define RCT_CLEARED_10	0x10	/* word: only cleared */
-#define RCT_SILENCE	RCT_CLEARED_10	/* the same word, step sil1: units since the last verdict (bits 24..31, 255 at most), those without an answer (16..23), their MPDUs that RCT_FAILED leaves out (0..15) */
-#define SILENCE_UNITS(w)	((w) >> 24)
-#define SILENCE_LOST_UNITS(w)	((w) >> 16 & 0xFF)
-#define SILENCE_MPDUS(w)	((w) & 0xFFFF)
+#define RCT_SILENCE	0x10	/* or word: step sil1, units since the last verdict (bits 24..31, 255 at most), those without an answer (16..23), their MPDUs that RCT_FAILED leaves out (0..15) */
 #define RCT_CLEARED_14	0x14	/* word: only cleared */
+#define RCT_LOST_TRIALS	0x14	/* or word: step climb1, trials lost since the association, 4 at most */
 #define RCT_TRIES_OUT	0x18	/* word: tries to leave out when RCT_SESSIONS is not 0; nothing counts them, it stays at 0 */
 #define RCT_USED	0x1C	/* word: MPDUs sent since the rates were given to the queues */
 #define RCT_VERDICT_MS	0x20	/* word: milliseconds since the last verdict */

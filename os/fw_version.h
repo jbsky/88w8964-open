@@ -15,5 +15,6 @@
  *   N = 12: the RTS threshold of the host counts for the aggregates too (os/tx_build.c); nothing for a driver to ask for;
  *   N = 13: the frames built here announce the ERP element once, that of the host if it gives one (os/beacon.c); nothing for a driver to ask for;
  *   N = 14: a change of channel no longer hangs after the clock went back to zero (os/cau.c); nothing for a driver to ask for;
- *   N = 15: a unit without an answer counts as lost for its rate (os/rate_node.c), and a lone frame no longer waits for others (os/tx_sched_pass.c); nothing for a driver to ask for. */
-#define OS_FW_VERSION 0x0903F00F
+ *   N = 15: a unit without an answer counts as lost for its rate (os/rate_node.c), and a lone frame no longer waits for others (os/tx_sched_pass.c); nothing for a driver to ask for;
+ *   N = 16: a unit takes half of what the host leaves here (os/rules.h), which may leave 512 frames; a lost rate is judged on more units and tried again sooner (os/rate_node.c). */
+#define OS_FW_VERSION 0x0903F010

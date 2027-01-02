@@ -97,10 +97,9 @@ done:
  * Returns the CPSR read before the stores.
  * Step agg1 (OS_TX_AGG_LIMIT), not in the stock: c, the bytes of an A-MPDU that the client takes, is cut to OS_AGG_BYTES.  A VHT client takes 1 MB: with A-MSDUs the 5.4 ms of
  * a full unit hold up to 448 frames.  A host that leaves fewer frames here (256 with our driver, to keep the delays short) never fills one: the stock waits 1 ms for more, sends all it
- * has in one unit, and then has nothing ready behind it.  Two units of OS_AGG_BYTES fit in these 256 frames.  HT clients, slow ones and those without A-MSDU stay below it. */
-#ifndef OS_AGG_BYTES
-#define OS_AGG_BYTES 0x28000	/* about 104 full frames */
-#endif
+ * has in one unit, and then has nothing ready behind it.  Two units of 0x28000 bytes fit in these 256 frames.  HT clients, slow ones and those without A-MSDU stay below it.
+ * Step vary1 raises OS_AGG_BYTES to 0x5C000, two units of which do not: each unit is then cut to half of what the host leaves here, unit_bytes() of os/rules.h. */
+#define OS_AGG_BYTES 0x5C000
 uint32_t os_queue_limit(uint32_t p, uint32_t a, uint32_t f, uint32_t c, uint32_t d, uint32_t e)
 {
 	uint32_t s, w, x, hdr, v, lim, cnt, ch, node, o, grp, n, h, t;

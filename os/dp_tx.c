@@ -1,6 +1,7 @@
 /* dp_tx.c - data path, transmit side: packing, posting, completion */
 #include "map.h"
 #include "records.h"
+#include "rules.h"
 #include "firmware.h"
 #include "host_txs.h"
 
@@ -101,6 +102,9 @@ uint32_t os_tx_fill_ring(uint32_t f, uint32_t a)
 {
 	uint32_t s, t, h, lim, n, c, e, b, r, o, q, st, k, m, fl, x, y;
 	int32_t d;
+	uint32_t ahead = a & 1;		/* for a unit that is not scheduled yet: fill_ahead() of os/tx_sched_pass.c */
+
+	a &= ~1u;
 
 	s = R8(f + TXQ_AMPDU_MAX);
 	if (R8(f + TXQ_REAP) >= 2)
@@ -133,7 +137,7 @@ uint32_t os_tx_fill_ring(uint32_t f, uint32_t a)
 		}
 		R8(f + TXQ_MORE) = c;
 	} else {
-		lim = R32(f + TXQ_AMPDU_BYTES);
+		lim = unit_bytes(f);
 		if (lim > s * h)
 			lim = s * h;
 		r = os_scale((const uint32_t *)(uintptr_t)a, R16(TX_DURATION_MAX), 0);
@@ -164,6 +168,8 @@ pack:
 			if (R32(f + TXQ_POST_BYTES) + R16(e + SLOT_BYTES) >= lim && R8(f + TXQ_POSTED) != 0)
 				return 1;
 			b = R32(TX_BUFFER_FREE);
+			if (ahead && (b == 0 || R8(e + SLOT_CLOSED) == 3))	/* it takes no buffer from another queue, and leaves an A-MSDU open for the frames to come */
+				return 1;
 			if (b == 0) {
 				fl = 0;
 				for (q = R32(TX_RECLAIM_FIRST); q != 0; ) {

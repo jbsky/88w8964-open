@@ -1,6 +1,7 @@
 /* tx_build.c - the descriptors of a transmit unit, as the MAC reads them */
 #include "map.h"
 #include "records.h"
+#include "rules.h"
 #include "firmware.h"
 
 uint32_t os_slot_addr(uint32_t w);
@@ -185,7 +186,8 @@ static int tx_burst(struct tx *t)
 			y = 0xFFF;
 		r0 = x < y ? x : y;
 	}
-	t->maxlen = r0 < R32(q + TXQ_AMPDU_BYTES) ? r0 : R32(q + TXQ_AMPDU_BYTES);
+	y = unit_bytes(q);
+	t->maxlen = r0 < y ? r0 : y;
 	if (R8(t->sta + STN_QOS))
 		t->hlen = 0x25;
 	t->ifty = R8(t->sta + STN_TX_DS);

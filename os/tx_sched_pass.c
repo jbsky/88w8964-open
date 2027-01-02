@@ -5,6 +5,7 @@
  * packet memory, started (os_req_start) and finished (os_ring_reap).  The records are described in records.h. */
 #include "map.h"
 #include "records.h"
+#include "rules.h"
 #include "firmware.h"
 #include "../named/named.h"
 
@@ -374,6 +375,23 @@ static void end_silence(uint32_t n)
 		R32(first + CELL_TIME) -= R32(TX_WAIT_FIRST);
 }
 
+#define FILL_STEP	16
+
+/* step ahead1, not in the stock, which copies and encrypts the frames of the next unit while one is on the air only when the queue holds two full units.  With less, a single TCP
+ * connection, it did that after the answer of the client: 5.6 us a frame, 1.4 ms for 245 frames.  Here the slots that are complete are posted as they come, FILL_STEP frames
+ * at a time; the unit itself is still scheduled by its level.  Nothing for a station that sleeps or is in a MU group */
+static void fill_ahead(uint32_t n)
+{
+	uint32_t s = R32(n + TXQ_STA), next = R32(n + TXQ_FRAMES) + FILL_STEP;
+
+	if (R8(n + TXQ_AMPDU_MAX) == 1 || R32(s + STN_GROUP) != 0 || R8(s + STN_SLEEP) != 0)
+		return;
+	if (R8(n + TXQ_FILLED) == 1 && R8(n + TXQ_SCHEDULED) == 1 && R32(n + TXQ_MU_UNIT) == 0)
+		os_tx_fill_ring(n, R32(s + STN_RATE) | 1);
+	if (R32(n + TXQ_FULL_FRAMES) > next)
+		R32(n + TXQ_FULL_FRAMES) = next;
+}
+
 /* Section 6 (0x31698): works out how many units a queue can make (TXQ_LEVEL), for those of TX_LEVEL_LIST.  r1 = the frames of a full unit, as many as TXQ_AMPDU_MAX slots
  * take; bl = its size, from the length of an A-MPDU, the slots and the time on the air (TX_DURATION_MAX) at the rate of the station.  Less than that: level 0, and the
  * queue waits in the wheel of section 5; one unit: 1; two or more: 2.  A queue with more slots posted than its units take also joins the ones that can give slots back. */
@@ -405,7 +423,11 @@ static void sec_levels(void)
 			continue;
 		}
 		end_silence(n);
-		r0 = R32(n + TXQ_AMPDU_BYTES);
+		/* up at once, down by 1/256 of the way each time: the queue is emptied of a unit at a time */
+		r0 = R32(n + TXQ_WORDS);
+		r1 = R32(n + TXQ_HELD);
+		R32(n + TXQ_HELD) = r0 >= r1 ? r0 : r1 - ((r1 - r0 + 255) >> 8);
+		r0 = unit_bytes(n);
 		h42 = R16(n + TXQ_MPDU_BYTES);
 		kind = R8(n + TXQ_AMSDU_MAX);
 		fp = t * h42;
@@ -443,6 +465,7 @@ static void sec_levels(void)
 				R32(n + TXQ_FULL_FRAMES) = r1;
 				R32(n + TXQ_FULL_WORDS) = bl;
 				os_sta_level_set(n, 1);
+				fill_ahead(n);
 			} else {
 				os_sta_level_set(n, 2);
 			}
@@ -451,6 +474,7 @@ static void sec_levels(void)
 		R32(n + TXQ_FULL_FRAMES) = r1;
 		R32(n + TXQ_FULL_WORDS) = bl;
 		os_sta_level_set(n, 0);
+		fill_ahead(n);
 		if (R32(n + TXQ_FILL_NEXT) != 1)
 			continue;
 		if (R8(n + TXQ_LEVEL) != 0)

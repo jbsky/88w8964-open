@@ -2,6 +2,7 @@
  * frame (a block ack) and acknowledges it.  The stock reads the r8 of its caller on several paths of 0x27A84: an argument here (miss). */
 #include "map.h"
 #include "records.h"
+#include "rules.h"
 #include "firmware.h"
 #include "host_txs.h"
 
@@ -146,7 +147,8 @@ void os_unit_answered(uint32_t f, uint32_t miss)
 			owner = R32(q + TXQ_NOTE);
 			if (owner != 0) {
 				count = R8(owner + NOTE_MPDUS);
-				R8(owner + NOTE_FAILED) = NOTE_SILENT;
+				if (RULE_ON(RULE_SIL1))
+					R8(owner + NOTE_FAILED) = NOTE_SILENT;
 			}
 		}
 	}
